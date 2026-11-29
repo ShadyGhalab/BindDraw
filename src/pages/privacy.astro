@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="container container--narrow">
       <div class="reveal">
         <h1>Privacy Policy</h1>
-        <p class="legal-date">Last updated: November 28, 2026</p>
+        <p class="legal-date">Last updated: November 29, 2026</p>
       </div>
 
       <div class="legal-content reveal" style="transition-delay: 0.1s;">
@@ -35,6 +35,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </ul>
         <p><strong>Why.</strong> To run online games, matchmaking, invites, leaderboards, friends and tournaments, to keep scores and rewards, and to keep online play safe (moderation and abuse prevention). Online play data is never sold and never used for advertising.</p>
         <p><strong>Where.</strong> Google Firebase stores online play data in Europe: Cloud Firestore in the eur3 multi-region, and the Realtime Database and the Cloud Functions that run online play in europe-west1 (Belgium). Firebase Authentication is a global Google service, so your anonymous ID may be processed outside the European Economic Area under Google's data-processing terms. Google processes your IP address to provide the service and prevent abuse. All data is encrypted in transit.</p>
+        <p><strong>Checking that requests come from the real app.</strong> To keep scripts and modified copies out of online play, online requests carry a short-lived token from Firebase App Check. On the web, the token comes from Google reCAPTCHA Enterprise, which runs in the background (no puzzle) when you open an online mode and processes information about your browser, device and how the page is used, such as your IP address, to tell people from automated traffic. On Android, it comes from Google Play Integrity, which checks that the app was installed from Google Play and hasn't been changed. Neither is used for advertising, and neither runs before you open an online mode.</p>
         <p><strong>How long.</strong></p>
         <ul>
         <li>Live game data: deleted when the game ends. A live game nobody finishes is ended after 24 hours, and its live data is deleted.</li>
@@ -88,7 +89,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <h2>Service providers</h2>
         <ul>
-        <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a> for Firebase, AdMob, AdSense (the web version), and the User Messaging Platform</li>
+        <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a> for Firebase (including App Check), reCAPTCHA Enterprise and Play Integrity (online play), AdMob, AdSense (the web version), and the User Messaging Platform</li>
         <li><a href="https://discord.com/privacy">Discord Privacy Policy</a> for playing inside Discord</li>
         <li><a href="https://www.appsflyer.com/legal/privacy-policy/">AppsFlyer Privacy Policy</a></li>
         <li><a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></li>
