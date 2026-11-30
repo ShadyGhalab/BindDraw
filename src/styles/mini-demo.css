@@ -49,3 +49,10 @@
 .demo-milestone{display:flex;align-items:center;min-width:0;min-height:44px;justify-content:center;padding:.45rem .3rem;border:1px dashed var(--demo-line);border-radius:9px;color:var(--demo-ink);background:var(--demo-base);font:700 .72rem/1.35 system-ui;text-align:center;overflow-wrap:anywhere}
 .demo-milestone[data-earned=true]{border:1px solid var(--demo-accent);color:var(--demo-ink);background:var(--demo-card);box-shadow:inset 0 0 0 1px var(--demo-accent)}
 @media(max-width:420px){.demo-milestone-track{grid-template-columns:minmax(0,1fr)}.demo-milestone{justify-content:flex-start;min-height:34px;padding:.5rem .65rem;text-align:left}.demo-personal-records>button,.demo-play-guide .demo-guide-body>button{width:100%;margin-right:0}}
+
+/* Keep gallery navigation focusable even at the ends. */
+#ink-shot-viewer [data-shot-prev][aria-disabled=true],#ink-shot-viewer [data-shot-next][aria-disabled=true]{opacity:.5;cursor:default}
+#ink-shot-viewer [data-shot-prev],#ink-shot-viewer [data-shot-next],#ink-shot-viewer [data-shot-close]{min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere}
+#ink-shot-viewer [data-shot-caption]{overflow-wrap:anywhere}
+#ink-shot-viewer [data-shot-original]{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ink-shot-viewer,#ink-shot-viewer *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
