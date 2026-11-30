@@ -362,7 +362,20 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <!-- ===== FINAL CTA ===== -->
-  <section class="section cta">
+  <section class="download-paths" aria-labelledby="download-paths-title">
+  <div class="download-paths-inner">
+    <p class="download-path-kicker">Your next step</p>
+    <h2 id="download-paths-title">Choose how to play Invisible Ink</h2>
+    <div class="download-path-grid"><a class="download-path-card" href="https://apps.apple.com/app/id6758377109"><strong>App Store</strong><span>iPhone and iPad</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
+<a class="download-path-card" href="https://blind-draw-c6ee2.web.app"><strong>Browser game</strong><span>Play in your browser</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
+<a class="download-path-card" href={base + "beta/"}><strong>Android beta</strong><span>Testing access and enrollment instructions</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
+<a class="download-path-card" href="#mini-demo"><strong>Try the demo</strong><span>A quick drawing challenge</span><span class="download-path-arrow" aria-hidden="true">→</span></a></div>
+    <p class="download-path-note">Store availability and device compatibility depend on your region and the current listing. Browser previews are separate from the native game.</p>
+    <nav class="download-related" aria-label="More games"><h3>More games to explore</h3><a href="https://teddytoymatch.com/" referrerpolicy="no-referrer"><strong>Teddy Dreams</strong><span>Cozy bear-matching puzzles</span></a><a href="https://glowfall.app/" referrerpolicy="no-referrer"><strong>Glowfall</strong><span>Lantern-chaining puzzles</span></a></nav>
+  </div>
+</section>
+
+<section class="section cta">
     <div class="container text-center reveal--glow">
       <h2>What will you play today?</h2>
       <p style="max-width: 480px; margin: 1rem auto 2rem;">Party with friends, play a quick arcade round, or reveal your next drawing. Find your favorite in Invisible Ink.</p>
