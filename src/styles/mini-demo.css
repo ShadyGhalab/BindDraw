@@ -75,3 +75,18 @@
 .download-related h3{grid-column:1/-1;font-size:1.15rem;margin:0}
 .download-related a{min-height:80px;padding:.85rem 1rem}
 @media(max-width:480px){.download-path-grid,.download-related{grid-template-columns:minmax(0,1fr)}.download-paths .download-path-card{min-height:88px}}
+
+
+/* Screenshot detail tools: readable controls, full-frame fit and opt-in scrolling enlargement. */
+#ink-shot-viewer .shot-detail-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.55rem;margin:.5rem 0 .75rem;min-width:0}
+#ink-shot-viewer .shot-detail-tools label{min-width:0;display:grid;gap:.3rem;color:#f4e9ff;font:700 .8rem/1.4 system-ui}
+#ink-shot-viewer .shot-detail-tools select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:.55rem .65rem;border:1px solid #c084fc;border-radius:8px;background:#26183d;color:#f4e9ff;font:600 .85rem/1.3 system-ui;text-overflow:ellipsis}
+#ink-shot-viewer .shot-zoom-button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#ink-shot-viewer .shot-zoom-button[aria-disabled=true]{opacity:.5;cursor:default}
+#ink-shot-viewer .shot-zoom-button[aria-pressed=true]{border:2px solid #c084fc;padding:calc(.55rem - 1px) calc(.8rem - 1px)}
+#ink-shot-viewer .shot-detail-help{grid-column:1/-1;margin:0;font:500 .8rem/1.5 system-ui;color:#f4e9ff}
+#ink-shot-viewer .shot-detail-help[hidden]{display:none}
+#ink-shot-viewer [data-shot-enlarged=true]{display:block;box-sizing:border-box;width:100%;min-width:0;max-height:64vh;max-height:64dvh;overflow:auto;overscroll-behavior:contain;scroll-behavior:auto;scrollbar-width:auto}
+#ink-shot-viewer [data-shot-enlarged=true] img[data-shot-image]{display:block;width:150%;max-width:none;height:auto;max-height:none;object-fit:contain;margin:0}
+#ink-shot-viewer .shot-detail-tools select:focus-visible,#ink-shot-viewer [data-shot-enlarged=true]:focus-visible{outline:3px solid #c084fc;outline-offset:3px}
+@media(max-width:480px){#ink-shot-viewer .shot-detail-tools{grid-template-columns:minmax(0,1fr)}#ink-shot-viewer .shot-zoom-button{width:100%}#ink-shot-viewer [data-shot-enlarged=true]{max-height:55vh;max-height:55dvh}}
