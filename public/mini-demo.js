@@ -23,9 +23,9 @@ function makeDemoRecords(mount){
  const storageKey="blinddraw.web-demo.records.v1";
  const persistent=true;
  let records=Object.create(null), saving=false;
- const panel=document.createElement('section'), heading=document.createElement('h3'), note=document.createElement('p'), summary=document.createElement('p'), feedback=document.createElement('p'), clear=document.createElement('button');
- panel.className='demo-personal-records';panel.style.marginTop='1.25rem';panel.style.padding='1rem';panel.style.border='1px solid currentColor';panel.style.borderRadius='12px';
- heading.textContent='Your browser milestones';heading.style.marginTop='0';
+ const panel=document.createElement('section'), heading=document.createElement('h3'), note=document.createElement('p'), summary=document.createElement('div'), feedback=document.createElement('p'), clear=document.createElement('button');
+ panel.className='demo-personal-records';summary.className='demo-record-grid';
+ heading.textContent="Sketchbook stamps";
  note.textContent=persistent?'Records stay in this page unless you choose to save them in this browser. No account, uploads or native rewards.':'Records are only kept in this open page. No browser storage or native rewards.';
  summary.setAttribute('aria-live','polite');feedback.setAttribute('role','status');
  clear.type='button';clear.textContent=persistent?'Clear records and turn off saving':'Clear page records';
@@ -57,16 +57,21 @@ function makeDemoRecords(mount){
  function render(){
   const entries=Object.keys(rules).filter(name=>records[name]);
   summary.replaceChildren();
-  if(!entries.length){summary.textContent='Complete a challenge to see your progress here.';}
-  else{
-   for(const name of entries){
-    const rule=rules[name], [count,best,detail]=records[name], line=document.createElement('span');
-    line.style.display='block';
-    let text=rule.label+': '+count+' '+(count===1?rule.single:rule.plural);
-    if(rule.metric)text+=' · best '+best+rule.metric+(rule.detail?' ('+detail+rule.detail+')':'');
-    if(count>=10)text+=' · 10-completion milestone';else if(count>=3)text+=' · 3-completion milestone';
-    line.textContent=text;summary.append(line);
-   }
+  const milestones=["First reveal","Creative rhythm","Studio regular"];
+  for(const name of Object.keys(rules)){
+   const rule=rules[name], record=records[name], count=record?.[0]||0;
+   const card=document.createElement('div'), title=document.createElement('strong'), detail=document.createElement('span'), track=document.createElement('div');
+   card.className='demo-record-card';title.className='demo-record-title';title.textContent=rule.label;detail.className='demo-record-detail';
+   let text=count?count+' '+(count===1?rule.single:rule.plural):'Not completed yet';
+   if(record&&rule.metric){const best=record[1], extra=record[2];text+=' · best '+best+rule.metric+(rule.detail?' ('+extra+rule.detail+')':'');}
+   detail.textContent=text;track.className='demo-milestone-track';
+   [1,3,10].forEach((target,i)=>{
+    const stamp=document.createElement('span');stamp.className='demo-milestone';stamp.dataset.earned=String(count>=target);
+    stamp.textContent=(count>=target?'✓ ':'○ ')+milestones[i]+' · '+Math.min(count,target)+'/'+target;
+    stamp.setAttribute('aria-label',milestones[i]+': '+(count>=target?'earned':count+' of '+target+' completions'));
+    track.append(stamp);
+   });
+   card.append(title,detail,track);summary.append(card);
   }
   save.hidden=saving;clear.disabled=!entries.length&&!saving&&!persistent;
   note.textContent=persistent?(saving?'Saving enabled: these anonymous records are stored in this browser until you clear them.':'Records stay in this page unless you choose to save them in this browser. No account, uploads or native rewards.'):'Records are only kept in this open page. No browser storage or native rewards.';
@@ -104,6 +109,35 @@ function makeDemoRecords(mount){
 }
 
 const personalRecords=makeDemoRecords(root);
+
+/* Optional guided-play knowledge check: independent of the actual demo. */
+function makePlayGuide(mount){
+ const lessons=[["The canvas is dark. What happens when you draw?","Your strokes are hidden until you reveal them.",["Strokes stay hidden","The app deletes every stroke","The colors are always visible"],0,"Draw using your finger, pointer or directional buttons. The reveal shows the hidden strokes."],["You want to fix one line without losing the whole drawing.","Undo removes only the last stroke.",["Clear the canvas","Undo last stroke","Change the palette"],1,"Undo works even when the artwork is hidden."],["You want a friend to attempt the same idea.","Share the prompt, not the artwork automatically.",["Send a challenge link","Change brush width","Hide the drawing"],0,"A challenge link restores the drawing prompt. Export your SVG separately if you want to share your artwork."]];
+ const guide=document.createElement('details'), title=document.createElement('summary'), body=document.createElement('div'), label=document.createElement('p'), question=document.createElement('h3'), context=document.createElement('p'), choices=document.createElement('div'), feedback=document.createElement('p'), next=document.createElement('button'), restart=document.createElement('button');
+ guide.className='demo-play-guide';title.textContent="Sketchbook secrets · 3 quick lessons";body.className='demo-guide-body';label.className='demo-guide-label';question.tabIndex=-1;choices.className='demo-guide-choices';feedback.className='demo-guide-feedback';feedback.setAttribute('role','status');next.type=restart.type='button';restart.textContent='Restart lessons';
+ guide.append(title,body);body.append(label,question,context,choices,feedback,next,restart);mount.prepend(guide);
+ let index=0,answered=false;
+ function render(){
+  answered=false;feedback.textContent='';choices.replaceChildren();restart.hidden=index===0;next.hidden=true;
+  if(index===lessons.length){label.textContent='3 / 3 complete';question.textContent='Ready to play';context.textContent='Try the browser demo below. These lessons do not change your current game or records.';restart.hidden=false;return;}
+  const [prompt,description,options,correct,explanation]=lessons[index];
+  label.textContent='Lesson '+(index+1)+' of '+lessons.length;question.textContent=prompt;context.textContent=description;
+  options.forEach((option,i)=>{
+   const button=document.createElement('button');button.type='button';button.textContent=option;
+   button.addEventListener('click',()=>{
+    if(answered||button.disabled)return;
+    if(i!==correct){feedback.textContent='Not quite. '+description+' Try another choice.';return;}
+    answered=true;choices.querySelectorAll('button').forEach(b=>{b.disabled=true;});
+    button.dataset.correct='true';feedback.textContent='Correct! '+explanation;next.hidden=false;next.textContent=index===lessons.length-1?'Finish lessons':'Next lesson';next.focus();
+   });choices.append(button);
+  });
+ }
+ next.addEventListener('click',()=>{if(!answered||index>=lessons.length)return;index++;render();question.focus();});
+ restart.addEventListener('click',()=>{index=0;render();question.focus();});
+ render();
+}
+makePlayGuide(root);
+
 /* Explicit, local challenge sharing. Never publish automatically. */
 {
  const button=document.createElement('button'), feedback=document.createElement('p'), fallback=document.createElement('textarea');
