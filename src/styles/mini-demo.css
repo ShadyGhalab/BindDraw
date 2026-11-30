@@ -56,3 +56,22 @@
 #ink-shot-viewer [data-shot-caption]{overflow-wrap:anywhere}
 #ink-shot-viewer [data-shot-original]{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#ink-shot-viewer,#ink-shot-viewer *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Download paths and related games */
+.download-paths{--path-bg:#170d28;--path-card:#25173c;--path-accent:#d9b6ff;--path-ink:#f8eeff;--path-line:#a77bd8;box-sizing:border-box;padding:clamp(2rem,5vw,4rem) clamp(1rem,4vw,2rem);background:var(--path-bg);color:var(--path-ink)}
+.download-paths-inner{max-width:1180px;margin-inline:auto;min-width:0}
+.download-paths h2,.download-paths h3{color:var(--path-ink);margin:0 0 1rem;line-height:1.2}
+.download-paths .download-path-kicker{color:var(--path-accent);font-weight:850;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:0 0 .6rem}
+.download-path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:1rem}
+.download-paths .download-path-card,.download-related a{position:relative;display:grid;align-content:start;gap:.45rem;min-width:0;min-height:110px;padding:1.1rem 2.5rem 1.1rem 1.1rem;box-sizing:border-box;background:var(--path-card);border:1px solid var(--path-line);border-radius:16px;text-decoration:none;color:var(--path-ink);overflow-wrap:anywhere;line-height:1.4}
+.download-paths .download-path-card strong,.download-related strong{font-size:1.08rem;font-weight:850;color:var(--path-accent)}
+.download-paths .download-path-card span,.download-related span{font-size:.92rem;color:var(--path-ink)}
+.download-paths .download-path-arrow{position:absolute;right:1rem;top:1.15rem;font-size:1.2rem;color:var(--path-accent)}
+.download-paths .download-path-card:focus-visible,.download-related a:focus-visible{outline:3px solid var(--path-accent);outline-offset:3px}
+.download-paths .download-path-card:hover,.download-related a:hover{border-color:var(--path-accent)}
+.download-path-note{margin:1rem 0 0;max-width:68ch;font-size:.88rem;color:var(--path-ink);line-height:1.6}
+.download-related{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.75rem}
+.download-related h3{grid-column:1/-1;font-size:1.15rem;margin:0}
+.download-related a{min-height:80px;padding:.85rem 1rem}
+@media(max-width:480px){.download-path-grid,.download-related{grid-template-columns:minmax(0,1fr)}.download-paths .download-path-card{min-height:88px}}
