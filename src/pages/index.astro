@@ -994,4 +994,23 @@ const base = import.meta.env.BASE_URL;
     .hero-preview__card span { font-size:.84rem;padding:.7rem; }
     .hero__subtitle { font-size:1rem; }
   }
+
+  /* Editorial refinement: keep the original drawing artwork as the focal point. */
+  .hero .hero__title{letter-spacing:-.045em;line-height:1.04;margin-bottom:clamp(.9rem,2vw,1.35rem)}
+  .hero .hero__subtitle{max-width:49ch;line-height:1.7;color:#e0d5ed;font-weight:450}
+  .hero .hero__actions{gap:.65rem .8rem}
+  .hero .hero-demo-link{border-color:#b889ff;background:#281444;color:#f7ecff;font-weight:800}
+  .hero-preview__card span{font-size:.91rem;line-height:1.45;color:#f2e6ff;font-weight:750}
+  #ways-to-play .play-intro{max-width:62ch;margin-inline:auto;line-height:1.65}
+  #ways-to-play .play-paths{gap:clamp(.9rem,2.4vw,1.6rem)}
+  #ways-to-play .play-path{min-width:0;padding:clamp(1rem,2.7vw,1.8rem);display:flex;flex-direction:column;align-items:flex-start;background:#171025;border:1px solid #b889ff55;box-shadow:0 12px 30px #0004}
+  #ways-to-play .play-path:nth-child(2){border-color:#73d6c677;background:#101b28}
+  #ways-to-play .play-path:nth-child(3){border-color:#ffb8d577;background:#28132c}
+  #ways-to-play .play-path__art{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:1.15rem}
+  #ways-to-play .play-path h3{font-size:clamp(1.3rem,2.3vw,1.75rem);letter-spacing:-.025em;line-height:1.2;margin:.75rem 0}
+  #ways-to-play .play-path p{line-height:1.6;color:#e2d7ee;margin-bottom:1.25rem}
+  #ways-to-play .play-path .game-card__cta{margin-top:auto;color:#f2ddff;font-weight:800}
+  #ways-to-play .play-path:focus-visible{outline:3px solid #e8caff;outline-offset:3px}
+  @media(max-width:600px){.hero .hero__title{font-size:clamp(2.75rem,12vw,4.6rem)}.hero .hero__subtitle{font-size:1rem}.hero-preview__card span{padding:.75rem .85rem}#ways-to-play .play-path{padding:1rem}}
+
 </style>
