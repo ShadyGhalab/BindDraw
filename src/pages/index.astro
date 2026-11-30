@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/mini-demo.css';
 import { Image } from 'astro:assets';
 import partyArtwork from '../assets/party-play.jpg';
 import arcadeArtwork from '../assets/arcade-play.png';
@@ -161,6 +162,24 @@ const base = import.meta.env.BASE_URL;
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="section blind-lab" id="mini-demo" aria-labelledby="blind-lab-title">
+    <div class="container blind-lab-layout">
+      <div class="blind-lab-copy"><span class="section-label">Play in your browser</span><h2 id="blind-lab-title">Draw it. Don't look. Reveal it.</h2><p>Draw a little picture on the dark board with your finger or mouse. You can also use the four directional buttons to draw without a pointer. Your lines stay hidden until you reveal them.</p><p class="blind-lab-note">A small, local web game inspired by Invisible Ink. It is not the native drawing engine. Nothing is uploaded or stored.</p></div>
+      <div class="blind-lab-stage">
+        <div class="blind-lab-top"><strong>Blind canvas</strong><span data-ink-count>0 strokes</span></div>
+        <svg data-ink-canvas viewBox="0 0 320 240" aria-label="Drawing area" role="img"><rect width="320" height="240" rx="8" fill="#080610" /><g data-ink-lines visibility="hidden"></g><circle data-ink-cursor cx="160" cy="120" r="3" fill="#9d7bbd" /></svg>
+        <div class="blind-lab-tools">
+          <div class="blind-lab-directions" role="group" aria-label="Draw a short line in a direction">
+            <button type="button" data-ink-direction="up" aria-label="Draw up">↑</button><button type="button" data-ink-direction="left" aria-label="Draw left">←</button><button type="button" data-ink-direction="down" aria-label="Draw down">↓</button><button type="button" data-ink-direction="right" aria-label="Draw right">→</button>
+          </div>
+          <div class="blind-lab-actions"><button type="button" data-ink-reveal aria-pressed="false">Reveal my drawing ✦</button><button type="button" data-ink-clear>Clear</button></div>
+        </div>
+        <p data-ink-status role="status" aria-live="polite">Draw something without seeing your lines.</p><noscript><p>Enable JavaScript to try the optional blind canvas.</p></noscript>
+      </div>
+    </div>
+    <script is:inline src={base + "mini-demo.js"}></script>
   </section>
 
   <section class="section reveal-experience" id="reveal-preview" aria-labelledby="reveal-preview-title">
