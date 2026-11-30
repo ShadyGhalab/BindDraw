@@ -7,7 +7,7 @@ import dailyArtwork from '../assets/daily-play.jpg';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Invisible Ink: Drawing Games — Party, Arcade & Daily Play">
+<BaseLayout title="Invisible Ink: Drawing Games — Party, Arcade & Daily Play" description="Draw in the dark, reveal your art, play party games and online challenges, explore seven ink arcade games, and create with brushes, layers and stickers.">
 
   <!-- ===== HERO SECTION ===== -->
   <section class="hero">
@@ -28,12 +28,13 @@ const base = import.meta.env.BASE_URL;
           Reveal.
         </h1>
         <p class="hero__subtitle" style="transition-delay: 0.2s;">
-          Party with friends, play seven arcade games, and draw something new each day. Find your favorite drawing game on iPhone and iPad.
+          Draw in the dark, reveal your surprise masterpiece, and challenge friends. Play on iPhone and iPad, try the Android beta, or explore the browser game.
         </p>
         <div class="hero__actions" style="transition-delay: 0.3s;">
           <a href="https://apps.apple.com/app/id6758377109" class="app-store-badge" target="_blank" rel="noopener">
             <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" />
           </a>
+          <a href="https://blind-draw-c6ee2.web.app" class="btn btn--secondary">Play in browser</a>
           <a href={`${base}beta/`} class="btn btn--secondary">Join Android Beta</a>
           <a href={`${base}features/`} class="btn btn--secondary">
             Explore Features
@@ -247,6 +248,21 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <!-- ===== PREMIUM TEASER ===== -->
+  <section class="section" id="more-ways" aria-labelledby="more-ways-title">
+    <div class="container">
+      <div class="section-header"><span class="section-label">Beyond the reveal</span><h2 id="more-ways-title">Draw together, compete, create.</h2><p>Choose your kind of play, from couch parties to a quiet creative session.</p></div>
+      <div class="product-sync-grid">
+        <article><h3>Pass the phone</h3><p>Guess What I Drew and Party Cup bring 2–8 players together on one device, even without internet.</p></article>
+        <article><h3>Online multiplayer</h3><p>Blind Relay, Draw Together, Guess What I Drew, Copycat and Speed Draw turn sketching into a shared challenge. Online features depend on platform and availability.</p></article>
+        <article><h3>Creative studio</h3><p>Draw with layers, shapes, stickers, text, brushes and custom colors. Try Blind, Fade Away or Ink Limit, then share an image, GIF or reveal video.</p></article>
+        <article><h3>Seven ink arcade games</h3><p>Ink Snake, Ink Drop Catcher, Doodle Defense, Ink Pinball, Color Chain, One-Line Wonder and Ink Orbit.</p></article>
+        <article><h3>Weekly tournaments</h3><p>Enter drawing tournaments, explore community voting, and build your daily streak and mode mastery.</p></article>
+        <article><h3>Accessible drawing</h3><p>Sound Draw uses audio and haptic cues. Copycat supports VoiceOver, including Eraser and Fill, in the latest iOS release described in our release notes.</p></article>
+      </div>
+      <p class="product-sync-actions"><a class="btn btn--secondary" href="https://blind-draw-c6ee2.web.app">Open the browser game</a> <a class="btn btn--secondary" href={`${base}features/`}>Explore all features</a></p>
+    </div>
+  </section>
+
   <section class="section premium">
     <div class="premium__bg" aria-hidden="true">
       <div class="glow-orb glow-orb--pink" style="top: 50%; left: 20%; transform: translate(-50%, -50%); opacity: 0.1;"></div>
@@ -869,4 +885,8 @@ const base = import.meta.env.BASE_URL;
       max-width: 240px;
     }
   }
+</style>
+
+<style>
+.product-sync-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin:2rem 0}.product-sync-grid article{padding:1.5rem;border:1px solid rgba(168,139,250,.25);border-radius:1rem;background:rgba(168,139,250,.07)}.product-sync-grid h3{margin:0 0 .6rem;color:inherit}.product-sync-grid p{margin:0;line-height:1.65}.product-sync-actions{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
 </style>
