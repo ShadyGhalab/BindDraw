@@ -109,7 +109,7 @@ const base = import.meta.env.BASE_URL;
           ["online.png", "Online games", "Discover multiplayer drawing challenges."]
         ].map(([file, title, caption]) => (
           <figure>
-            <img src={base + "images/android/" + file} alt={title + " Android game preview"} loading="lazy" decoding="async" />
+            <a class="ink-shot-link" href={base + "images/android/" + file} aria-label={`Open ${title} Android preview`}><img src={base + "images/android/" + file} alt={title + " Android game preview"} loading="lazy" decoding="async" /></a>
             <figcaption><h3>{title}</h3><p>{caption}</p></figcaption>
           </figure>
         ))}
@@ -165,7 +165,7 @@ const base = import.meta.env.BASE_URL;
     <div class="container blind-lab-layout">
       <div class="blind-lab-copy"><span class="section-label">Play in your browser</span><h2 id="blind-lab-title">Draw it. Don't look. Reveal it.</h2><p>Draw a little picture on the dark board with your finger or mouse. You can also use the four directional buttons to draw without a pointer. Your lines stay hidden until you reveal them.</p><p class="blind-lab-note">A small, local web game inspired by Invisible Ink. It is not the native drawing engine. Nothing is uploaded or stored.</p></div>
       <div class="blind-lab-stage">
-        <div class="blind-lab-top"><strong>Blind canvas</strong><span data-ink-count>0 strokes</span></div>
+        <div class="blind-lab-top"><strong>Blind canvas</strong><span data-ink-count>0 strokes</span></div><div class="ink-prompt"><div><span>Drawing prompt</span><strong data-ink-prompt>Draw a sleepy cat</strong></div><button type="button" data-ink-next-prompt>Next prompt</button></div>
         <svg data-ink-canvas viewBox="0 0 320 240" aria-label="Drawing area" role="img"><rect width="320" height="240" rx="8" fill="#080610" /><g data-ink-lines visibility="hidden"></g><circle data-ink-cursor cx="160" cy="120" r="3" fill="#9d7bbd" /></svg>
         <div class="blind-lab-tools">
           <div class="blind-lab-directions" role="group" aria-label="Draw a short line in a direction">
@@ -173,7 +173,7 @@ const base = import.meta.env.BASE_URL;
           </div>
           <div class="blind-lab-actions"><button type="button" data-ink-reveal aria-pressed="false">Reveal my drawing ✦</button><button type="button" data-ink-clear>Clear</button></div>
         </div>
-        <p data-ink-status role="status" aria-live="polite">Draw something without seeing your lines.</p><noscript><p>Enable JavaScript to try the optional blind canvas.</p></noscript>
+        <p data-ink-status role="status" aria-live="polite">Draw something without seeing your lines.</p><div class="ink-result" data-ink-result hidden><h3>Your artwork, revealed.</h3><p>Keep this drawing as an SVG file, try another prompt, or challenge friends in the full game.</p><div class="ink-result-actions"><button type="button" data-ink-save>Save drawing (SVG)</button><a href="https://blind-draw-c6ee2.web.app">Play the full browser game</a><a href="https://apps.apple.com/app/id6758377109">Get the iPhone app</a></div></div><noscript><p>Enable JavaScript to try the optional blind canvas.</p></noscript>
       </div>
     </div>
     <script is:inline src={base + "mini-demo.js"}></script>
@@ -222,7 +222,7 @@ const base = import.meta.env.BASE_URL;
           </ul>
         </div>
         <div class="showcase__image reveal--right">
-          <img src={`${base}images/free-draw.png`} alt="Bring Art to Life — Free Draw mode" class="screenshot" />
+          <a class="ink-shot-link" href={`${base}images/free-draw.png`} aria-label="Open Bring Art to Life — Free Draw mode screenshot"><img src={`${base}images/free-draw.png`} alt="Bring Art to Life — Free Draw mode" class="screenshot" /></a>
         </div>
       </div>
 
@@ -242,7 +242,7 @@ const base = import.meta.env.BASE_URL;
           </div>
         </div>
         <div class="showcase__image reveal--left">
-          <img src={`${base}images/reveal.png`} alt="Reveal the Magic — 7 reveal styles" class="screenshot" />
+          <a class="ink-shot-link" href={`${base}images/reveal.png`} aria-label="Open Reveal the Magic — 7 reveal styles screenshot"><img src={`${base}images/reveal.png`} alt="Reveal the Magic — 7 reveal styles" class="screenshot" /></a>
         </div>
       </div>
     </div>
@@ -370,6 +370,7 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
+<dialog class="ink-shot-viewer" id="ink-shot-viewer" aria-labelledby="ink-shot-title"><div class="ink-shot-header"><h2 id="ink-shot-title">Game screenshot</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="ink-shot-stage"><img data-shot-image src={base + "images/android/free-draw.png"} alt="Free Draw Android game preview" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="ink-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={base + "images/android/free-draw.png"}>Open original image</a></div></dialog>
 </BaseLayout>
 
 <style>
