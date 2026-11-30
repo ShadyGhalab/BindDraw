@@ -41,24 +41,26 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
     <title>{title}</title>
   </head>
   <body>
+    <a class="ui-skip-link" href="#site-content">Skip to content</a>
     <div class="page-wrapper">
       <!-- Floating particles background -->
       <div class="particles" aria-hidden="true"></div>
 
       <!-- Navigation -->
-      <nav class="navbar" id="navbar">
+      <nav class="navbar" id="navbar" aria-label="Primary navigation">
         <div class="container navbar__inner">
           <a href={`${baseUrl}`} class="navbar__logo">
             <img src={smallIcon.src} alt="" width="32" height="32" class="navbar__icon" />
             Invisible Ink
           </a>
-          <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <button type="button" class="navbar__toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
           </button>
           <ul class="navbar__links" id="nav-links">
             <li><a href={`${baseUrl}`}>Home</a></li>
+            <li><a href={`${baseUrl}#mini-demo`}>Try drawing</a></li>
             <li><a href={`${baseUrl}features/`}>Features</a></li>
             <li><a href={`${baseUrl}beta/`}>Android Beta</a></li>
             <li><a href={`${baseUrl}support/`}>Support</a></li>
@@ -72,7 +74,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
       </nav>
 
       <!-- Main content -->
-      <main>
+      <main id="site-content" tabindex="-1">
         <slot />
       </main>
 
@@ -120,20 +122,30 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 
     <!-- Scroll reveal + particles script -->
     <script>
-      // Intersection Observer for reveal animations
-      const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
+      // Content stays visible unless reveal enhancement is available.
+      const revealSelector = '.reveal, .reveal--glow, .reveal--left, .reveal--right, .reveal-stagger';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if ('IntersectionObserver' in window && !reduceMotion.matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+        document.body.classList.add('reveal-enhanced');
+        document.querySelectorAll(revealSelector).forEach(el => observer.observe(el));
+        document.addEventListener('focusin', event => {
+          if (!(event.target instanceof Element)) return;
+          let parent = event.target.closest(revealSelector);
+          while (parent) {
+            parent.classList.add('revealed');
+            observer.unobserve(parent);
+            parent = parent.parentElement?.closest(revealSelector) ?? null;
           }
         });
-      }, observerOptions);
-
-      document.querySelectorAll('.reveal, .reveal--glow, .reveal--left, .reveal--right, .reveal-stagger').forEach(el => {
-        observer.observe(el);
-      });
+      }
 
       // Navbar scroll effect
       const navbar = document.getElementById('navbar');
@@ -148,13 +160,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
         lastScroll = currentScroll;
       });
 
-      // Mobile menu toggle
+      // Keep closed navigation out of keyboard focus; support Escape and resize.
       const toggle = document.getElementById('nav-toggle');
       const links = document.getElementById('nav-links');
-      toggle?.addEventListener('click', () => {
-        const isOpen = links?.classList.toggle('active');
-        toggle.setAttribute('aria-expanded', String(isOpen));
-      });
+      if (navbar && toggle && links) {
+        const mobile = window.matchMedia('(max-width: 900px)');
+        let open = false;
+        const render = () => {
+          links.hidden = mobile.matches && !open;
+          links.classList.toggle('active', mobile.matches && open);
+          toggle.setAttribute('aria-expanded', String(mobile.matches && open));
+          toggle.setAttribute('aria-label', open && mobile.matches ? 'Close menu' : 'Open menu');
+        };
+        const close = (restoreFocus = false) => {
+          open = false;
+          render();
+          if (restoreFocus && mobile.matches) toggle.focus();
+        };
+        toggle.addEventListener('click', () => { if (mobile.matches) { open = !open; render(); } });
+        links.addEventListener('click', event => {
+          if (event.target instanceof Element && event.target.closest('a')) close(mobile.matches);
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && open) close(true);
+        });
+        document.addEventListener('click', event => {
+          if (open && event.target instanceof Node && !navbar.contains(event.target)) close();
+        });
+        const onResize = () => close(mobile.matches && links.contains(document.activeElement));
+        if (mobile.addEventListener) mobile.addEventListener('change', onResize);
+        else mobile.addListener(onResize);
+        document.body.classList.add('nav-enhanced');
+        render();
+      }
 
       // Card mouse tracking for glow effect
       document.querySelectorAll('.card').forEach(card => {
@@ -183,7 +221,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
           container.appendChild(particle);
         }
       }
-      createParticles();
+      if (!reduceMotion.matches) createParticles();
     </script>
 
     <style is:global>
@@ -421,6 +459,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
         position: relative;
         z-index: 1;
       }
-    </style>
+    
+      /* UI review: progressive, reachable navigation and reduced-motion fallback. */
+      html { scroll-padding-top: 90px; }
+      .ui-skip-link { position:fixed;top:.6rem;left:.6rem;z-index:2000;padding:.75rem 1rem;background:#efceff;color:#160e27;border-radius:8px;transform:translateY(-180%);font-weight:800; }
+      .ui-skip-link:focus { transform:none; }
+      .navbar__links[hidden] { display:none !important; }
+      .navbar__logo { min-width:0;white-space:nowrap; }
+      .navbar__icon { flex-shrink:0; }
+      .navbar__links { gap:clamp(.65rem,1.4vw,1.5rem); }
+      .navbar__links a { display:inline-flex;align-items:center;min-height:44px;white-space:nowrap; }
+      .navbar__links a[href$="#mini-demo"] { color:#e4c4ff;font-weight:800; }
+      .navbar__links a.btn { color:#fff; }
+      .navbar__toggle { min-width:44px;min-height:44px;align-items:center;justify-content:center; }
+      .navbar a:focus-visible,.navbar button:focus-visible,.ui-skip-link:focus-visible { outline:3px solid #e8caff;outline-offset:3px; }
+      @media(max-width:900px) {
+        .navbar { position:sticky;top:0;background:#0b0b16;backdrop-filter:none;padding:.55rem 0;border-bottom:1px solid #a855f733; }
+        .navbar__inner { flex-wrap:wrap;gap:.45rem; }
+        .navbar__logo { font-size:clamp(1rem,3.8vw,1.2rem); }
+        .navbar__toggle { display:none; }
+        .nav-enhanced .navbar__toggle { display:flex; }
+        .navbar__links { position:static;inset:auto;width:100%;height:auto;max-height:none;display:flex;flex-direction:row;align-items:center;gap:.65rem;overflow-x:auto;padding:.1rem 2px .3rem;background:transparent;border:0; }
+        .navbar__links li { flex:0 0 auto; }
+        .navbar__links a { font-size:.9rem; }
+        .nav-enhanced .navbar__links.active { position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100dvh - 76px);overflow-y:auto;flex-direction:column;align-items:stretch;padding:1rem clamp(1rem,5vw,2rem);gap:.5rem;background:#10101e;border-bottom:1px solid #c084fc66;box-shadow:0 12px 30px #0008; }
+        .nav-enhanced .navbar__links.active a { width:100%;padding:.55rem .65rem;font-size:1rem; }
+        .nav-enhanced .navbar__links.active .btn { justify-content:center; }
+      }
+      @media(prefers-reduced-motion:reduce) { .navbar,.navbar__links { transition:none; } .particles { display:none; } }
+</style>
   </body>
 </html>

@@ -398,3 +398,11 @@ p {
     padding: 1.5rem;
   }
 }
+
+/* Content must never disappear when scripts fail, or when motion is reduced. */
+body:not(.reveal-enhanced) :is(.reveal,.reveal--glow,.reveal--left,.reveal--right,.reveal-stagger > *) { opacity:1;transform:none;filter:none; }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  :is(.reveal,.reveal--glow,.reveal--left,.reveal--right,.reveal-stagger > *) { opacity:1!important;transform:none!important;filter:none!important;transition:none!important; }
+  .particle { display:none;animation:none; }
+}
