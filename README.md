@@ -44,7 +44,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 
 ## Android and web match invitations
 
-This repository is the public website for `https://blinddraw.ink`. GitHub Pages publishes Astro's `dist/` on pushes to `main`.
+This repository is the public website for `https://blinddraw.ink`. GitHub Pages publishes Astro's `dist/` only when you manually run the publishing workflow on `main`.
 
 - `public/.well-known/assetlinks.json` must contain the Play app-signing SHA-256 fingerprints for `com.tendonlife.invisibleink`. Keep it synchronized with the Invisible-Ink app repository; do not publish upload or shared debug certificates.
 - `public/match/index.html` and `public/match/invite.js` serve six-character Android/web invitations. Existing `/match/<mode>?code=...` links route six-character codes to that landing page, preserving the existing four-digit iOS Game Center flow.
@@ -57,7 +57,7 @@ The game-specific invitation page is `https://blinddraw.ink/beta/`. It uses the 
 
 Before sharing, confirm the Invisible Ink closed testing track accepts this exact Google Group, verify its official opt-in URL, and ensure existing testers retain eligibility. Test using a non-owner Google account. Group membership alone does not count as a testing opt-in.
 
-The page does not collect email addresses or change Play settings. It asks for genuine testing and feedback over 14 days. Run `npm run build && node --test tests/beta-portal.test.mjs` to validate the route, game-specific links, artwork, and homepage navigation. The existing GitHub Pages workflow publishes the page after main is updated.
+The page does not collect email addresses or change Play settings. It asks for genuine testing and feedback over 14 days. Run `npm run build && node --test tests/beta-portal.test.mjs` to validate the route, game-specific links, artwork, and homepage navigation. After updating main, manually run the publishing workflow only when you want to publish.
 
 ### Localized beta invitations
 
@@ -80,3 +80,8 @@ All six unique English Google Play phone screenshots are now displayed in their 
 ### Personal invitation and optional testing adventure
 
 The personal developer message explains why honest testing helps the Android launch; the founding-tester invitation explicitly separates joining the Google Group from accepting the Google Play test. No reward, artificial scarcity, verified count or special entitlement is promised. The optional six activities (days 1, 3, 5, 7, 10 and 14) are suggestions, not extra conditions or verified progress. The feature-suggestion link opens a draft email, and the original feedback and enrollment links are unchanged. The optional browser preview is the existing Firebase-hosted web game and explicitly does not count as Android closed testing. All copy lives in `scripts/beta-community.mjs`, including each supported language. No new remote services or analytics are introduced. The existing screenshot gallery, local enrollment checklist and calendar reminder remain in place.
+
+
+## Local-only validation and manual publishing
+
+No repository-defined CI runs automatically on pushes or pull requests. Run `npm ci`, `node scripts/generate-beta.mjs --check`, `npm run build`, and `node --test tests/app-links.test.mjs tests/beta-portal.test.mjs tests/beta-interaction.test.mjs` locally. For deliberate publishing, open Actions → Publish Invisible Ink manually → Run workflow on `main`. The publishing workflow keeps the required association and invitation file checks but no longer runs the beta test suite. Manual hosted publishing can still consume Actions minutes. Hosting and DNS are unchanged.
