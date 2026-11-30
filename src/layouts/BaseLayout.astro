@@ -156,16 +156,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 
       // Navbar scroll effect
       const navbar = document.getElementById('navbar');
-      let lastScroll = 0;
+      let scrollFrame = 0, scrolled = false;
+      const updateScroll = () => {
+        scrollFrame = 0;
+        const next = window.scrollY > 60;
+        if (next !== scrolled) { navbar?.classList.toggle('navbar--scrolled', next); scrolled = next; }
+      };
+      updateScroll();
       window.addEventListener('scroll', () => {
-        const currentScroll = window.scrollY;
-        if (currentScroll > 60) {
-          navbar?.classList.add('navbar--scrolled');
-        } else {
-          navbar?.classList.remove('navbar--scrolled');
-        }
-        lastScroll = currentScroll;
-      });
+        if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScroll);
+      }, {passive: true});
 
       // Keep closed navigation out of keyboard focus; support Escape and resize.
       const toggle = document.getElementById('nav-toggle');
@@ -225,14 +225,24 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
         measureNav();
       }
 
-      // Card mouse tracking for glow effect
-      document.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = (card as HTMLElement).getBoundingClientRect();
-          (card as HTMLElement).style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-          (card as HTMLElement).style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      // Coalesce decorative pointer updates into a single frame, on capable devices only.
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+      if (finePointer.matches && !reduceMotion.matches) {
+        document.querySelectorAll<HTMLElement>('.card').forEach(card => {
+          let frame = 0, x = 0, y = 0;
+          card.addEventListener('pointermove', e => {
+            if (e.pointerType === 'touch' || reduceMotion.matches || !finePointer.matches) return;
+            x = e.clientX; y = e.clientY;
+            if (frame) return;
+            frame = window.requestAnimationFrame(() => {
+              frame = 0;
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--mouse-x', `${x - rect.left}px`);
+              card.style.setProperty('--mouse-y', `${y - rect.top}px`);
+            });
+          }, {passive:true});
         });
-      });
+      }
 
       // Create floating particles
       function createParticles() {
@@ -252,7 +262,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
           container.appendChild(particle);
         }
       }
-      if (!reduceMotion.matches) createParticles();
+      if (!reduceMotion.matches && finePointer.matches) createParticles();
     </script>
 
     <style is:global>
@@ -519,6 +529,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
       }
       html.website-nav-measured { scroll-padding-top:var(--website-nav-offset); }
       @media(max-width:900px) { .nav-enhanced .navbar__links.active { overscroll-behavior:contain; } .navbar__links a { white-space:normal;overflow-wrap:anywhere; } }
+      @media (hover:none), (pointer:coarse) { .particles { display:none; } }
       @media(prefers-reduced-motion:reduce) { .navbar,.navbar__links { transition:none; } .particles { display:none; } }
 </style>
   </body>
