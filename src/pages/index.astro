@@ -370,7 +370,7 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-<dialog class="ink-shot-viewer" id="ink-shot-viewer" aria-labelledby="ink-shot-title"><div class="ink-shot-header"><h2 id="ink-shot-title">Game screenshot</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="ink-shot-stage"><img data-shot-image alt="" /></div><p data-shot-caption></p><div class="ink-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original>Open original image</a></div></dialog>
+<dialog class="ink-shot-viewer" id="ink-shot-viewer" aria-labelledby="ink-shot-title"><div class="ink-shot-header"><h2 id="ink-shot-title">Game screenshot</h2><button type="button" data-shot-close aria-label="Close screenshot preview">×</button></div><div class="ink-shot-stage"><img data-shot-image src={base + "images/android/free-draw.png"} alt="Free Draw Android game preview" loading="lazy" decoding="async" /></div><p data-shot-caption></p><div class="ink-shot-actions"><button type="button" data-shot-prev>← Previous</button><span data-shot-count aria-live="polite"></span><button type="button" data-shot-next>Next →</button><a data-shot-original href={base + "images/android/free-draw.png"}>Open original image</a></div></dialog>
 </BaseLayout>
 
 <style>
