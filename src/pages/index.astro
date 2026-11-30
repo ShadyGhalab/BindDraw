@@ -98,6 +98,28 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
+  <section class="section" id="android-preview" aria-labelledby="android-preview-title">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Android beta</span>
+        <h2 id="android-preview-title">Create and play together on Android</h2>
+        <p>Explore the Android edition through its Play Store preview screens. Testing access is required.</p>
+      </div>
+      <div class="android-preview-grid">
+        {[
+          ["free-draw.png", "Free Draw", "Explore creative drawing and reveals."],
+          ["online.png", "Online games", "Discover multiplayer drawing challenges."]
+        ].map(([file, title, caption]) => (
+          <figure>
+            <img src={base + "images/android/" + file} alt={title + " Android game preview"} loading="lazy" decoding="async" />
+            <figcaption><h3>{title}</h3><p>{caption}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="text-center"><a href={base + "beta/"} class="btn btn--secondary">Join the Android beta</a></div>
+    </div>
+  </section>
+
   <!-- ===== HOW IT WORKS ===== -->
   <section class="section how-it-works">
     <div class="container">
@@ -319,6 +341,11 @@ const base = import.meta.env.BASE_URL;
 </BaseLayout>
 
 <style>
+  .android-preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:clamp(1rem,3vw,2rem); margin:2rem auto; max-width:650px; }
+  .android-preview-grid figure { margin:0; text-align:center; min-width:0; }
+  .android-preview-grid img { display:block; width:100%; max-width:270px; height:auto; margin:0 auto 1rem; border-radius:20px; box-shadow:0 12px 40px #0005; }
+  .android-preview-grid figcaption p { margin-top:.4rem; }
+
   @media (min-width: 900px) and (max-height: 780px) {
     .hero__title { font-size: clamp(3rem, 7vh, 4.5rem) !important; line-height: 1; }
     .hero__subtitle { font-size: 1rem !important; line-height: 1.6; }
