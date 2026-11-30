@@ -66,6 +66,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
           <ul class="navbar__links" id="nav-links">
             <li><a href={`${baseUrl}`}>Home</a></li>
             <li><a href={`${baseUrl}#mini-demo`}>Try drawing</a></li>
+            <li><a href={`${baseUrl}#download-paths-title`}>Ways to play</a></li>
             <li><a href={`${baseUrl}features/`}>Features</a></li>
             <li><a href={`${baseUrl}beta/`}>Android Beta</a></li>
             <li><a href={`${baseUrl}support/`}>Support</a></li>
@@ -185,7 +186,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
         };
         toggle.addEventListener('click', () => { if (mobile.matches) { open = !open; render(); } });
         links.addEventListener('click', event => {
-          if (event.target instanceof Element && event.target.closest('a')) close(mobile.matches);
+          if (!mobile.matches || !open || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+          if (!(anchor instanceof HTMLAnchorElement)) return;
+          let target: HTMLElement | null = null;
+          try {
+            const url = new URL(anchor.href), current = new URL(window.location.href);
+            if (url.origin === current.origin && url.pathname === current.pathname && url.search === current.search && url.hash) target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+          } catch {}
+          close(!target && links.contains(document.activeElement));
+          if (target) {
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            target.focus({preventScroll: true});
+          }
         });
         document.addEventListener('keydown', event => {
           if (event.key === 'Escape' && open) close(true);
@@ -193,11 +206,23 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
         document.addEventListener('click', event => {
           if (open && event.target instanceof Node && !navbar.contains(event.target)) close();
         });
-        const onResize = () => close(mobile.matches && links.contains(document.activeElement));
+        const onResize = () => {
+          const onToggle = document.activeElement === toggle;
+          close(mobile.matches && links.contains(document.activeElement));
+          if (!mobile.matches && onToggle) links.querySelector<HTMLElement>('a[href]')?.focus({preventScroll: true});
+        };
         if (mobile.addEventListener) mobile.addEventListener('change', onResize);
         else mobile.addListener(onResize);
         document.body.classList.add('nav-enhanced');
         render();
+        const measureNav = () => {
+          const offset = Math.ceil(navbar.getBoundingClientRect().height + 12);
+          document.documentElement.style.setProperty('--website-nav-offset', offset + 'px');
+          document.documentElement.classList.add('website-nav-measured');
+        };
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureNav).observe(navbar);
+        window.addEventListener('resize', measureNav, {passive: true});
+        measureNav();
       }
 
       // Card mouse tracking for glow effect
@@ -492,6 +517,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
         .nav-enhanced .navbar__links.active a { width:100%;padding:.55rem .65rem;font-size:1rem; }
         .nav-enhanced .navbar__links.active .btn { justify-content:center; }
       }
+      html.website-nav-measured { scroll-padding-top:var(--website-nav-offset); }
+      @media(max-width:900px) { .nav-enhanced .navbar__links.active { overscroll-behavior:contain; } .navbar__links a { white-space:normal;overflow-wrap:anywhere; } }
       @media(prefers-reduced-motion:reduce) { .navbar,.navbar__links { transition:none; } .particles { display:none; } }
 </style>
   </body>
