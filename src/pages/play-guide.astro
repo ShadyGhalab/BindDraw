@@ -22,7 +22,7 @@ const paths = [
     <div class="guide-grid">
       {paths.map(path => <article class="guide-card">
         <a class="guide-shot" href={base + 'images/' + path.image} aria-label={'Open ' + path.alt}><img src={base + 'images/' + path.image} alt={path.alt} loading="lazy" decoding="async" /></a>
-        <div class="guide-card-copy"><span class="guide-tag">{path.tag}</span><h3>{path.title}</h3><ol>{path.steps.map(step => <li>{step}</li>)}</ol><a class="guide-link" href={base + path.link}>{path.label} →</a></div>
+        <div class="guide-card-copy"><span class="guide-tag">{path.tag}</span>{path.image.startsWith("android/") && <p class="guide-platform-note">Image: Android beta preview</p>}<h3>{path.title}</h3><ol>{path.steps.map(step => <li>{step}</li>)}</ol><a class="guide-link" href={base + path.link}>{path.label} →</a></div>
       </article>)}
     </div>
   </section>
@@ -73,6 +73,7 @@ const paths = [
   .guide-shot { display: flex; align-items: center; justify-content: center; background: #100d16; padding: 1rem; }
   .guide-shot img { max-height: 250px; width: auto; height: auto; object-fit: contain; border-radius: 10px; }
   .guide-card-copy { padding: 1.25rem; min-width: 0; }
+  .guide-platform-note { font-size: .78rem; color: #c0bfc7; }
   .guide-tag { font-size: .8rem; font-weight: 600; color: #d7bcff; }
   .guide-card h3 { font-size: 1.35rem; margin: .5rem 0 .9rem; }
   .guide-card ol { padding-left: 1.25rem; color: #c0bfc7; }
