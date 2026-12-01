@@ -1,0 +1,3 @@
+# OpenSEO improvements — December 1, 2026
+
+28 pages, 16 findings (4 warnings, 12 informational). Estimated US search volume: drawing challenge ideas 590/month, KD 0; blind drawing game 320/month, KD 0. Guide absent from sampled live crawl. Proactive Creative and Art in Context appeared in sampled results; own domain did not. Backlink lookup unavailable because credits ran out. Search Console not connected; no AI visibility run. Preserve intentional locale/default route behavior and avoid padding localized descriptions. Re-crawl after one publishing run. No new workflows, tracking or dependencies.
