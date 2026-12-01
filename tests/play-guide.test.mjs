@@ -10,11 +10,11 @@ test('the first-round guide is linked, discoverable and rendered', () => {
   assert.match(features, /href="\/play-guide\/"/);
   assert.match(read('dist/sitemap.xml'), /https:\/\/blinddraw\.ink\/play-guide\//);
   for (const id of ['first-round', 'prompt-deck', 'drawing-tips', 'platforms']) assert.match(guide, new RegExp('id="' + id + '"'));
-  assert.equal((guide.match(/data-guide-prompt(?=[\s>])/g) || []).length, 12);
+  assert.equal((guide.match(/data-guide-prompt(?=[\s>=])/g) || []).length, 12);
 });
 test('all 17 game cards and legacy group anchors remain available without scripts', () => {
   const features = read('dist/features/index.html');
-  assert.equal((features.match(/data-mode-card(?=[\s>])/g) || []).length, 17);
+  assert.equal((features.match(/data-mode-card(?=[\s>=])/g) || []).length, 17);
   for (const id of ['party','solo','arcade','create']) assert.match(features, new RegExp('id="' + id + '"'));
   assert.match(features, /id="mode-search"/);
   assert.match(features, /aria-live="polite"/);
