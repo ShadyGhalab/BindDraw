@@ -44,6 +44,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 
     <link rel="icon" type="image/png" href={smallIcon.src} />
     <title>{title}</title>
+    {Astro.url.pathname === '/' && <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://blinddraw.ink/#website","url":"https://blinddraw.ink/","name":"Invisible Ink","inLanguage":"en"},{"@type":"WebPage","@id":"https://blinddraw.ink/#webpage","url":"https://blinddraw.ink/","name":"Invisible Ink – Blind Drawing & Party Games","description":"Draw without seeing your lines, reveal the surprise, and play drawing party games, arcade games and daily challenges in Invisible Ink for iPhone and iPad.","isPartOf":{"@id":"https://blinddraw.ink/#website"},"mainEntity":{"@id":"https://blinddraw.ink/#app"}},{"@type":"MobileApplication","@id":"https://blinddraw.ink/#app","name":"Invisible Ink","alternateName":"Blind Draw","url":"https://blinddraw.ink/","description":"Draw without seeing your lines, reveal the surprise, and play drawing party games, arcade games and daily challenges in Invisible Ink for iPhone and iPad.","applicationCategory":"GameApplication","genre":"Drawing and party games","operatingSystem":"iOS, iPadOS","image":"https://blinddraw.ink/images/app-icon.png","installUrl":"https://apps.apple.com/app/id6758377109","sameAs":["https://apps.apple.com/app/id6758377109"]}]}).replace(/</g, "\\u003c")} />}
   </head>
   <body>
     <a class="ui-skip-link" href="#site-content">Skip to content</a>
