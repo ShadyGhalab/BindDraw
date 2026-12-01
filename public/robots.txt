@@ -1,0 +1,5 @@
+# Public product and support pages may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://blinddraw.ink/sitemap.xml
