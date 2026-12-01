@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
 import ModeExplorer from '../components/ModeExplorer.astro';
 const base = import.meta.env.BASE_URL;
 ---
@@ -19,6 +20,7 @@ const base = import.meta.env.BASE_URL;
   </section>
 
   <ModeExplorer />
+  <section class="container mode-note feature-guide-note"><h2>Look closer</h2><p>Learn the controls for all seven arcade games, or see original app preview artwork before choosing a game.</p><p><a href={base + "arcade-guide/"}>Arcade field guide →</a> · <a href={base + "gallery/"}>Game preview gallery →</a></p></section>
   <section class="container mode-note feature-guide-note"><h2>More ways to make it yours</h2><p>Explore the native drawing tools, daily streaks, mode mastery, Ink Seasons and tournaments. Save favorite drawings or share images, animated GIFs and reveal videos.</p><p><a href={base + "play-guide/#drawing-tips"}>Get first-round drawing tips →</a></p></section>
 
   <!-- ===== GAME MODES ===== -->
@@ -28,7 +30,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Free Draw -->
       <div class="feature-row reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/free-draw.png`} alt="Free Draw" class="screenshot" loading="lazy" decoding="async" />
+          <Screenshot file="free-draw.png" alt="Free Draw" class="screenshot" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-pink);">
@@ -50,7 +52,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Reveal Styles -->
       <div class="feature-row feature-row--reverse reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/reveal.png`} alt="Reveal the Magic" class="screenshot" loading="lazy" decoding="async" />
+          <Screenshot file="reveal.png" alt="Reveal the Magic" class="screenshot" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-purple);">
@@ -116,7 +118,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Guess What I Drew -->
       <div class="feature-row reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/guess-game.png`} alt="Guess What I Drew" class="screenshot" loading="lazy" decoding="async" />
+          <Screenshot file="guess-game.png" alt="Guess What I Drew" class="screenshot" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-blue);">
@@ -137,7 +139,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Copycat Challenge -->
       <div class="feature-row feature-row--reverse reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/copycat.png`} alt="Copycat Challenge" class="screenshot" loading="lazy" decoding="async" />
+          <Screenshot file="copycat.png" alt="Copycat Challenge" class="screenshot" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-cyan);">

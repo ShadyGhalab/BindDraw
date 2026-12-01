@@ -1,0 +1,3 @@
+# Arcade and screenshot release
+
+Native controls checked against Invisible-Ink at `9ee60fbf13cd603886a19d7042f025ad1d442d25`: `Invisible Ink/Features/Arcade/` model and view files and `Invisible Ink/en.lproj/Localizable.strings`. Practice tips are editorial suggestions; the web checklist does not alter native progress. The original public image files stay unchanged for full-size links and existing integrations. The imported asset copies retain their original blob hashes and are resized to WebP during Astro build. The first six browser prompt indexes and UTC rotation stay unchanged for previously shared links.

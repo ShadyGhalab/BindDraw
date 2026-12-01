@@ -12,6 +12,7 @@ const { title, description = "Drawing games for iPhone and iPad. Play party game
 const baseUrl = import.meta.env.BASE_URL;
 const previewImage = new URL(image ?? `${baseUrl}images/app-icon.png`, Astro.site).href;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const currentRoute = (path: string) => Astro.url.pathname.replace(/\/$/, '') === path.replace(/\/$/, '') ? 'page' : undefined;
 ---
 
 <!doctype html>
@@ -66,12 +67,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
             <span></span>
           </button>
           <ul class="navbar__links" id="nav-links">
-            <li><a href={`${baseUrl}`}>Home</a></li>
+            <li><a href={`${baseUrl}`} aria-current={currentRoute(baseUrl + "")}>Home</a></li>
             <li><a href={`${baseUrl}#mini-demo`}>Try drawing</a></li>
             <li><a href={`${baseUrl}#ways-to-play`}>Ways to play</a></li>
-            <li><a href={`${baseUrl}features/`}>Features</a></li>
-            <li><a href={`${baseUrl}beta/`}>Android Beta</a></li>
-            <li><a href={`${baseUrl}support/`}>Support</a></li>
+            <li><a href={`${baseUrl}features/`} aria-current={currentRoute(baseUrl + "features/")}>Features</a></li>
+            <li><a href={`${baseUrl}beta/`} aria-current={currentRoute(baseUrl + "beta/")}>Android Beta</a></li>
+            <li><a href={`${baseUrl}support/`} aria-current={currentRoute(baseUrl + "support/")}>Support</a></li>
             <li>
               <a href="https://apps.apple.com/app/id6758377109" class="btn btn--primary btn--sm" target="_blank" rel="noopener">
                 Download
@@ -104,6 +105,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
                 <li><a href={`${baseUrl}features/`}>All games</a></li>
                 <li><a href={`${baseUrl}play-guide/`}>How to play</a></li>
                 <li><a href={`${baseUrl}game-night/`}>Game night planner</a></li>
+                <li><a href={baseUrl + "arcade-guide/"}>Arcade field guide</a></li>
+                <li><a href={baseUrl + "gallery/"}>Game preview gallery</a></li>
                 <li><a href={`${baseUrl}beta/`}>Android Beta</a></li>
                 <li><a href={`${baseUrl}support/`}>Support</a></li>
                 <li><a href="https://discord.com/discovery/applications/1576140849870405772" target="_blank" rel="noopener">Play on Discord</a></li>
@@ -516,6 +519,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
       .navbar__links a { display:inline-flex;align-items:center;min-height:44px;white-space:nowrap; }
       .navbar__links a[href$="#mini-demo"] { color:#e4c4ff;font-weight:800; }
       .navbar__links a.btn { color:#fff; }
+      .navbar__links a[aria-current="page"] { color:#e4c4ff; text-decoration:underline; text-underline-offset:.35em; }
       .navbar__toggle { min-width:44px;min-height:44px;align-items:center;justify-content:center; }
       .navbar a:focus-visible,.navbar button:focus-visible,.ui-skip-link:focus-visible { outline:3px solid #e8caff;outline-offset:3px; }
       @media(max-width:900px) {

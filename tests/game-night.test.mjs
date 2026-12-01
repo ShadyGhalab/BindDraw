@@ -17,5 +17,5 @@ test('game night page is linked and all game links resolve to catalog cards', ()
   assert.match(features, /id="mode-context"/);
 });
 test('release fingerprint is available for public verification', () => {
-  assert.equal(JSON.parse(read('dist/website-release.json')).release, 'native-game-catalog-and-game-night-v1');
+  assert.deepEqual(JSON.parse(read('dist/website-release.json')), JSON.parse(read('public/website-release.json')));
 });
