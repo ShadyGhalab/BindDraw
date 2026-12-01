@@ -68,7 +68,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
           <ul class="navbar__links" id="nav-links">
             <li><a href={`${baseUrl}`}>Home</a></li>
             <li><a href={`${baseUrl}#mini-demo`}>Try drawing</a></li>
-            <li><a href={`${baseUrl}#download-paths-title`}>Ways to play</a></li>
+            <li><a href={`${baseUrl}#ways-to-play`}>Ways to play</a></li>
             <li><a href={`${baseUrl}features/`}>Features</a></li>
             <li><a href={`${baseUrl}beta/`}>Android Beta</a></li>
             <li><a href={`${baseUrl}support/`}>Support</a></li>
@@ -101,7 +101,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
               <h2>Explore</h2>
               <ul>
                 <li><a href={`${baseUrl}`}>Home</a></li>
-                <li><a href={`${baseUrl}features/`}>Features</a></li>
+                <li><a href={`${baseUrl}features/`}>All games</a></li>
+                <li><a href={`${baseUrl}play-guide/`}>How to play</a></li>
+                <li><a href={`${baseUrl}game-night/`}>Game night planner</a></li>
                 <li><a href={`${baseUrl}beta/`}>Android Beta</a></li>
                 <li><a href={`${baseUrl}support/`}>Support</a></li>
                 <li><a href="https://discord.com/discovery/applications/1576140849870405772" target="_blank" rel="noopener">Play on Discord</a></li>
