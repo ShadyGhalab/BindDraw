@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import icon0 from '../assets/modes/ink-snake.png';
+import icon1 from '../assets/modes/ink-drop-catcher.png';
+import icon2 from '../assets/modes/doodle-defense.png';
+import icon3 from '../assets/modes/ink-pinball.png';
+import icon4 from '../assets/modes/color-chain.png';
+import icon5 from '../assets/modes/one-line-wonder.png';
+import icon6 from '../assets/modes/ink-orbit.png';
+const icons=[icon0,icon1,icon2,icon3,icon4,icon5,icon6];
+const base = import.meta.env.BASE_URL;
+const games=[
+  [
+    "Ink Snake",
+    "ink-snake",
+    "Reflexes",
+    "Use arrows or tap the board to steer. A joystick-style drag control is also described in the native game.",
+    "Collect glowing drops and avoid running into yourself. Focus on the next safe turn.",
+    "Try a wide route before attempting tight turns."
+  ],
+  [
+    "Ink Drop Catcher",
+    "ink-drop-catcher",
+    "Timing",
+    "Drag or tap horizontally to move the catcher beneath falling ink drops.",
+    "Keep catching drops to build a streak and charge Fever.",
+    "Watch the lowest incoming drop. VoiceOver has an adjustable catcher paddle."
+  ],
+  [
+    "Doodle Defense",
+    "doodle-defense",
+    "Creative defense",
+    "Draw one shield above your Inkling and lift to lock it. Quick Shield is an alternative control.",
+    "Protect the Inkling from falling hazards and survive waves.",
+    "Experiment with a wider shield when hazards approach from both sides."
+  ],
+  [
+    "Ink Pinball",
+    "ink-pinball",
+    "Aim & timing",
+    "Swipe upward from the ink ball to aim, then release to flick. Quick Launch offers an alternate control.",
+    "Hit neon bumpers and grow your combo while balls remain.",
+    "Try different launch angles rather than repeating the same shot."
+  ],
+  [
+    "Color Chain",
+    "color-chain",
+    "Pattern recognition",
+    "Swipe across matching neighboring orbs, or choose Quick Chain. Show Hint can help locate a playable path.",
+    "Connect matching orbs before time runs out. Chains of six or more earn a splash bonus.",
+    "Look ahead for longer chains before committing."
+  ],
+  [
+    "One Line Wonder",
+    "one-line-wonder",
+    "Precision puzzle",
+    "Start at checkpoint 1 and keep one continuous line through checkpoints in order. Guided Trace is also available.",
+    "Stay on the board, avoid obstacles and do not cross your own line.",
+    "Plan a route before starting; lift only at the final checkpoint."
+  ],
+  [
+    "Ink Orbit",
+    "ink-orbit",
+    "Gravity puzzle",
+    "Start a curved trail at the glowing comet, then launch it. Redraw if the path needs adjustment.",
+    "Collect stars and guide the comet to the portal. Long trails can reduce efficiency points.",
+    "Adjust the curve to avoid planets and keep the path direct. Guided Orbit is an alternative."
+  ]
+];
+---
+<BaseLayout title="Seven Arcade Games: Controls & Tips | Invisible Ink" description="Learn how to play Ink Snake, Ink Drop Catcher, Doodle Defense, Ink Pinball, Color Chain, One Line Wonder and Ink Orbit. Original game icons and practical controls.">
+  <section class="container arcade-hero"><span class="section-label">Arcade field guide</span><h1>Seven games.<br/><span class="gradient-text">Find your high score.</span></h1><p>Go beyond the drawing canvas. Learn the native iPhone and iPad arcade controls, then choose a game to practice. Controls can differ on other platforms and app versions.</p><div class="arcade-actions"><a class="btn btn--primary" href="https://apps.apple.com/app/id6758377109">Get the iOS app</a><a class="btn btn--secondary" href={base + 'features/#arcade'}>Browse arcade cards</a></div><nav class="arcade-nav" aria-label="Arcade guide games">{games.map(([name,id]) => <a href={'#guide-' + id}>{name}</a>)}</nav></section>
+  <section class="container arcade-content" aria-labelledby="arcade-title"><h2 id="arcade-title">Learn each game</h2><div class="arcade-progress" data-circuit hidden><div><h3>Your practice circuit</h3><p>Mark games you have tried. This checklist stays on this page only and is not your native Arcade Circuit or game score.</p><progress max="7" value="0" aria-label="Games tried"></progress><p data-circuit-count role="status">0 of 7 games tried</p></div><button class="btn btn--secondary" type="button" data-circuit-reset>Reset checklist</button></div>
+  <div class="arcade-grid">{games.map(([name,id,skill,controls,goal,tip],i) => <article id={'guide-' + id} class="arcade-guide-card"><div class="arcade-card-head"><Image src={icons[i]} alt="" width={Math.min(icons[i].width,120)} format="webp" loading="lazy" decoding="async" /><div><span class="skill-tag">{skill}</span><h3>{name}</h3></div></div><dl><dt>Controls</dt><dd>{controls}</dd><dt>Goal</dt><dd>{goal}</dd><dt>Practice tip</dt><dd>{tip}</dd></dl><div class="arcade-card-actions"><a href={base + 'features/#game-' + id}>View game card →</a><label data-circuit-control hidden><input type="checkbox" data-tried={id}/> I've tried this game</label></div></article>)}</div></section>
+</BaseLayout>
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-circuit]');
+  const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-tried]'));
+  const progress = panel?.querySelector<HTMLProgressElement>('progress');
+  const count = panel?.querySelector<HTMLElement>('[data-circuit-count]');
+  if(panel && progress && count && checkboxes.length) {
+    const render = () => {const total=checkboxes.filter(item=>item.checked).length;progress.value=total;count.textContent=total+' of 7 games tried';};
+    checkboxes.forEach(item=>{item.closest<HTMLElement>('[data-circuit-control]')!.hidden=false;item.addEventListener('change',render);});
+    panel.querySelector('[data-circuit-reset]')?.addEventListener('click',()=>{checkboxes.forEach(item=>item.checked=false);render();});
+    panel.hidden=false;render();
+  }
+</script>
+<style>
+  .arcade-hero{padding-block:clamp(8rem,16vw,12rem) 2.5rem;max-width:1050px}.arcade-hero h1{margin:.75rem 0 1rem}.arcade-hero p{max-width:720px}.arcade-actions,.arcade-nav{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.arcade-actions .btn{white-space:normal}.arcade-nav a{min-height:44px;padding:.65rem .85rem;color:#d7bcff;border:1px solid #625477;border-radius:99px}.arcade-content{padding-block:1rem 4rem}.arcade-content [hidden]{display:none!important}.arcade-progress{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;background:#191421;border:1px solid #625477;border-radius:20px;padding:1.25rem;margin:1.5rem 0}.arcade-progress p{margin:.5rem 0}.arcade-progress progress{width:min(100%,360px);height:14px;accent-color:#c084fc}.arcade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1.25rem;margin-top:1.5rem}.arcade-guide-card{scroll-margin-top:110px;display:flex;flex-direction:column;background:#191421;border:1px solid #54466b;border-radius:20px;padding:1.3rem;min-width:0;gap:1rem}.arcade-guide-card:target{outline:2px solid #d7bcff}.arcade-card-head{display:flex;align-items:center;gap:1rem}.arcade-card-head :global(img){width:76px;height:76px;object-fit:contain}.arcade-card-head h3{font-size:1.35rem;margin-top:.25rem}.skill-tag{font-size:.85rem;color:#d7bcff;font-weight:600}.arcade-guide-card dt{font-weight:700;color:#f5f0e8;margin-bottom:.3rem}.arcade-guide-card dd{color:#c0bfc7;margin:0 0 1rem}.arcade-card-actions{display:flex;flex-direction:column;gap:.5rem;margin-top:auto}.arcade-card-actions a{color:#d7bcff;text-decoration:underline;min-height:44px;padding:.6rem 0}.arcade-card-actions label{display:flex;gap:.65rem;align-items:center;min-height:44px}.arcade-card-actions input{width:24px;height:24px;accent-color:#c084fc}
+</style>

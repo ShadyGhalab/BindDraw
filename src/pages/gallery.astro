@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
+const base = import.meta.env.BASE_URL;
+const previews = [
+  [
+    "discord/01-free-draw.png",
+    "Free Draw",
+    "A blank canvas becomes a surprise reveal.",
+    "features/#game-free-draw"
+  ],
+  [
+    "discord/02-speed-draw.png",
+    "Speed Draw",
+    "Race the timer and sketch recognizable subjects.",
+    "features/#game-speed-draw"
+  ],
+  [
+    "discord/03-copycat.png",
+    "Copycat",
+    "Study the reference, then draw from memory.",
+    "features/#game-copycat"
+  ],
+  [
+    "discord/04-daily.png",
+    "Daily Challenge",
+    "A new reason to open the sketchbook every day.",
+    "features/#game-daily-challenge"
+  ],
+  [
+    "discord/05-online.png",
+    "Online play",
+    "Explore shared canvases and multiplayer challenges.",
+    "features/#party"
+  ],
+  [
+    "discord/06-arcade.png",
+    "Arcade",
+    "Seven different ways to chase a personal best.",
+    "arcade-guide/"
+  ],
+  [
+    "android/free-draw.png",
+    "Android beta · Free Draw",
+    "Preview the Android creative experience; testing access required.",
+    "beta/"
+  ],
+  [
+    "android/online.png",
+    "Android beta · Online play",
+    "Preview the Android multiplayer experience; features may differ from iOS.",
+    "beta/"
+  ]
+];
+---
+<BaseLayout title="Invisible Ink Game Preview Gallery | Blind Draw" description="Browse original Invisible Ink game preview artwork, drawing challenges, multiplayer, arcade and Android beta screens. Open original images for a closer look.">
+  <section class="container gallery-hero"><span class="section-label">From the game</span><h1>See what you'll <span class="gradient-text">play.</span></h1><p>Explore the game's existing promotional artwork and Android beta previews. These are preview images, not live gameplay; screen layouts can vary by version and device.</p><div class="gallery-actions"><a class="btn btn--primary" href={base + 'features/'}>Explore all 17 games</a><a class="btn btn--secondary" href={base + '#mini-demo'}>Try blind drawing</a></div></section>
+  <section class="container gallery-section" aria-labelledby="gallery-title"><h2 id="gallery-title">Drawing, party and arcade previews</h2><div class="gallery-grid">
+    {previews.map(([file,title,description,link]) => <figure class="gallery-card" data-preview>
+      <a class="gallery-image" href={base + 'images/' + file} aria-label={'Open original ' + title + ' preview'}><Screenshot file={file} alt={title + ' game preview artwork'} sizes="(max-width: 620px) 85vw, (max-width: 960px) 45vw, 300px" /></a>
+      <figcaption><span class="gallery-tag">{file.startsWith('android/') ? 'Android beta' : 'App preview artwork'}</span><h3>{title}</h3><p>{description}</p><a class="gallery-link" href={base + link}>Explore this game →</a></figcaption>
+    </figure>)}
+  </div></section>
+</BaseLayout>
+<style>
+  .gallery-hero{padding-block:clamp(8rem,16vw,12rem) 2rem;max-width:1000px}.gallery-hero h1{margin:.75rem 0 1rem}.gallery-hero p{max-width:720px}.gallery-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}.gallery-section{padding-block:1.5rem 4rem}.gallery-section h2{margin-bottom:1.5rem}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.25rem}.gallery-card{min-width:0;background:#191421;border:1px solid #54466b;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;margin:0}.gallery-image{display:grid;place-items:center;aspect-ratio:4/5;padding:.75rem;background:#100d16}.gallery-image :global(img){max-width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:10px}.gallery-card figcaption{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}.gallery-tag{color:#d7bcff;font-weight:600;font-size:.8rem}.gallery-card h3{font-size:1.35rem}.gallery-link{color:#d7bcff;text-decoration:underline;min-height:44px;padding:.7rem 0;margin-top:auto}.gallery-image:focus-visible{outline:3px solid #d7bcff;outline-offset:-4px}.gallery-actions .btn{white-space:normal}
+</style>

@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import shot0 from '../assets/screenshots/free-draw.png';
+import shot1 from '../assets/screenshots/reveal.png';
+import shot2 from '../assets/screenshots/guess-game.png';
+import shot3 from '../assets/screenshots/copycat.png';
+import shot4 from '../assets/screenshots/android/free-draw.png';
+import shot5 from '../assets/screenshots/android/online.png';
+import shot6 from '../assets/screenshots/discord/01-free-draw.png';
+import shot7 from '../assets/screenshots/discord/02-speed-draw.png';
+import shot8 from '../assets/screenshots/discord/03-copycat.png';
+import shot9 from '../assets/screenshots/discord/04-daily.png';
+import shot10 from '../assets/screenshots/discord/05-online.png';
+import shot11 from '../assets/screenshots/discord/06-arcade.png';
+const shots: Record<string, ImageMetadata> = {
+  "free-draw.png": shot0,
+  "reveal.png": shot1,
+  "guess-game.png": shot2,
+  "copycat.png": shot3,
+  "android/free-draw.png": shot4,
+  "android/online.png": shot5,
+  "discord/01-free-draw.png": shot6,
+  "discord/02-speed-draw.png": shot7,
+  "discord/03-copycat.png": shot8,
+  "discord/04-daily.png": shot9,
+  "discord/05-online.png": shot10,
+  "discord/06-arcade.png": shot11,
+};
+interface Props { file: string; alt: string; class?: string; sizes?: string; }
+const { file, alt, class: className, sizes = '(max-width: 640px) 90vw, 360px' } = Astro.props;
+const source = shots[file];
+if (!source) throw new Error('Unmapped screenshot: ' + file);
+const width = Math.min(720, source.width);
+const widths = [...new Set([320, 480, width].filter(value => value <= width))];
+---
+<Image src={source} alt={alt} class={className} format="webp" width={width} widths={widths} sizes={sizes} loading="lazy" decoding="async" />

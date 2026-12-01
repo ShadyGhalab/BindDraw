@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
 const base = import.meta.env.BASE_URL;
 const prompts = ['A cat wearing sunglasses','A tiny robot','A rocket heading to the moon','A pizza with a face','A sleepy dragon','A castle on a cloud','A cup of coffee','A surprised octopus','A dancing cactus','A bicycle with square wheels','A house in a tree','A penguin with an umbrella'];
 const paths = [
@@ -15,13 +16,13 @@ const paths = [
     <h1>Draw blind.<br/><span class="gradient-text">Play your way.</span></h1>
     <p>Invisible Ink is a drawing game, not a drawing exam. Choose a simple starting point, reveal the surprise, and have fun with the result.</p>
     <div class="guide-actions"><a class="btn btn--primary" href={base + '#mini-demo'}>Try the web canvas</a><a class="btn btn--secondary" href={base + 'features/#mode-explorer'}>Find a game</a><a class="btn btn--secondary" href={base + 'game-night/'}>Plan a game night</a></div>
-    <nav class="guide-nav" aria-label="Guide sections"><a href="#first-round">How to play</a><a href="#prompt-deck">Drawing ideas</a><a href="#drawing-tips">Drawing tips</a><a href="#platforms">Where to play</a></nav>
+    <nav class="guide-nav" aria-label="Guide sections"><a href="#first-round">How to play</a><a href="#prompt-deck">Drawing ideas</a><a href="#drawing-tips">Drawing tips</a><a href="#platforms">Where to play</a><a href={base + "arcade-guide/"}>Arcade controls</a><a href={base + "gallery/"}>Game previews</a></nav>
   </section>
   <section class="container guide-section" id="first-round">
     <h2>Choose your first round</h2>
     <div class="guide-grid">
       {paths.map(path => <article class="guide-card">
-        <a class="guide-shot" href={base + 'images/' + path.image} aria-label={'Open ' + path.alt}><img src={base + 'images/' + path.image} alt={path.alt} loading="lazy" decoding="async" /></a>
+        <a class="guide-shot" href={base + 'images/' + path.image} aria-label={'Open ' + path.alt}><Screenshot file={path.image} alt={path.alt} sizes="(max-width: 640px) 85vw, 180px" /></a>
         <div class="guide-card-copy"><span class="guide-tag">{path.tag}</span>{path.image.startsWith("android/") && <p class="guide-platform-note">Image: Android beta preview</p>}<h3>{path.title}</h3><ol>{path.steps.map(step => <li>{step}</li>)}</ol><a class="guide-link" href={base + path.link}>{path.label} →</a></div>
       </article>)}
     </div>

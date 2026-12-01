@@ -1,6 +1,7 @@
 ---
 import DiscordBadge from '../components/DiscordBadge.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Screenshot from '../components/Screenshot.astro';
 import '../styles/mini-demo.css';
 import { Image } from 'astro:assets';
 import partyArtwork from '../assets/party-play.jpg';
@@ -81,7 +82,7 @@ const base = import.meta.env.BASE_URL;
           <p>Pass one phone, draw together online, or take on three events in Party Cup.</p>
           <span class="game-card__cta">Explore party games &rarr;</span>
         </a>
-        <a class="play-path" href={`${base}features/#arcade`}>
+        <a class="play-path" href={base + "arcade-guide/"}>
           <Image class="play-path__art" src={arcadeArtwork} format="webp" alt="" loading="lazy" width="320" height="180" decoding="async" />
           <span class="section-label">Just one more round</span>
           <h3>Meet your next favorite</h3>
@@ -101,7 +102,7 @@ const base = import.meta.env.BASE_URL;
 
   <section class="container first-round-strip" aria-labelledby="first-round-title">
     <div><span class="section-label">Start here</span><h2 id="first-round-title">Your first round, made simple.</h2><p>One phone at a party, a friend online, or just a few minutes of creative time. Find the right game and a drawing prompt to begin.</p></div>
-    <div class="first-round-actions"><a class="btn btn--primary" href={base + "play-guide/"}>How to play</a><a class="btn btn--secondary" href={base + "features/#mode-explorer"}>Find a game</a><a class="btn btn--secondary" href={base + "game-night/"}>Plan a game night</a></div>
+    <div class="first-round-actions"><a class="btn btn--primary" href={base + "play-guide/"}>How to play</a><a class="btn btn--secondary" href={base + "features/#mode-explorer"}>Find a game</a><a class="btn btn--secondary" href={base + "game-night/"}>Plan a game night</a><a class="btn btn--secondary" href={base + "gallery/"}>See game previews</a></div>
   </section>
 
   <section class="section" id="android-preview" aria-labelledby="android-preview-title">
@@ -117,7 +118,7 @@ const base = import.meta.env.BASE_URL;
           ["online.png", "Online games", "Discover multiplayer drawing challenges."]
         ].map(([file, title, caption]) => (
           <figure>
-            <a class="ink-shot-link" href={base + "images/android/" + file} aria-label={`Open ${title} Android preview`}><img src={base + "images/android/" + file} alt={title + " Android game preview"} loading="lazy" decoding="async" /></a>
+            <a class="ink-shot-link" href={base + "images/android/" + file} aria-label={`Open ${title} Android preview`}><Screenshot file={"android/" + file} alt={title + " Android game preview"} /></a>
             <figcaption><h3>{title}</h3><p>{caption}</p></figcaption>
           </figure>
         ))}
@@ -171,7 +172,7 @@ const base = import.meta.env.BASE_URL;
 
   <section class="section blind-lab" id="mini-demo" aria-labelledby="blind-lab-title">
     <div class="container blind-lab-layout">
-      <div class="blind-lab-copy"><span class="section-label">Play in your browser</span><h2 id="blind-lab-title">Draw it. Don't look. Reveal it.</h2><p>Draw a little picture on the dark board with your finger or mouse. You can also use the four directional buttons to draw without a pointer. Your lines stay hidden until you reveal them.</p><p class="blind-lab-note">A small, local web game inspired by Invisible Ink. Its web palettes are independent of the native drawing engine. The demo does not upload drawings. You can optionally save anonymous reveal counts in this browser; artwork is not saved by this feature.</p><figure class="ink-original-art"><a class="ink-shot-link" href={base + "images/discord/01-free-draw.png"} aria-label="Open original Free Draw artwork"><img src={base + "images/discord/01-free-draw.png"} alt="Invisible Ink Free Draw preview artwork" loading="lazy" decoding="async" /></a><figcaption><span>FROM THE REAL APP</span><strong>From a blank canvas to a surprise reveal.</strong></figcaption></figure></div>
+      <div class="blind-lab-copy"><span class="section-label">Play in your browser</span><h2 id="blind-lab-title">Draw it. Don't look. Reveal it.</h2><p>Draw a little picture on the dark board with your finger or mouse. You can also use the four directional buttons to draw without a pointer. Your lines stay hidden until you reveal them.</p><p class="blind-lab-note">A small, local web game inspired by Invisible Ink. Its web palettes are independent of the native drawing engine. The demo does not upload drawings. You can optionally save anonymous reveal counts in this browser; artwork is not saved by this feature.</p><figure class="ink-original-art"><a class="ink-shot-link" href={base + "images/discord/01-free-draw.png"} aria-label="Open original Free Draw artwork"><Screenshot file="discord/01-free-draw.png" alt="Invisible Ink Free Draw preview artwork" /></a><figcaption><span>FROM THE REAL APP</span><strong>From a blank canvas to a surprise reveal.</strong></figcaption></figure></div>
       <div class="blind-lab-stage">
         <div class="blind-lab-top"><div><span class="ink-studio-label">THE LITTLE INK STUDIO</span><strong>Blind canvas</strong></div><span data-ink-count>0 strokes</span></div><div class="ink-prompt"><div><span>Drawing prompt</span><strong data-ink-prompt>Draw a sleepy cat</strong></div><button type="button" data-ink-next-prompt>Next prompt</button></div>
         <fieldset class="ink-palette"><legend>Web ink palette (next strokes)</legend><div class="ink-palette-options"><button type="button" data-ink-palette="aurora" aria-pressed="true"><i aria-hidden="true"></i>Aurora</button><button type="button" data-ink-palette="ember" aria-pressed="false"><i aria-hidden="true"></i>Ember</button><button type="button" data-ink-palette="ocean" aria-pressed="false"><i aria-hidden="true"></i>Ocean</button></div><label class="ink-width">Brush width <select data-ink-width><option value="2">Fine</option><option value="4" selected>Medium</option><option value="7">Bold</option></select></label></fieldset><div class="ink-canvas-frame"><svg data-ink-canvas viewBox="0 0 320 240" aria-label="Drawing area" role="img"><rect width="320" height="240" rx="8" fill="#080610" /><g data-ink-lines visibility="hidden"></g><circle data-ink-cursor cx="160" cy="120" r="3" fill="#9d7bbd" /></svg><span class="ink-canvas-caption" data-ink-canvas-caption>STROKES HIDDEN</span></div>
@@ -198,7 +199,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <details class="reveal-experience__demo">
         <summary><span class="reveal-experience__closed">Reveal the example <span aria-hidden="true">✦</span></span><span class="reveal-experience__opened">Hide the reveal <span aria-hidden="true">↶</span></span></summary>
-        <figure><a href={base + "images/reveal.png"} aria-label="Open the full reveal screenshot"><img src={base + "images/reveal.png"} alt="Example reveal screen in Invisible Ink" loading="lazy" decoding="async" /></a><figcaption>Real app screenshot · reveal effect example</figcaption></figure>
+        <figure><a href={base + "images/reveal.png"} aria-label="Open the full reveal screenshot"><Screenshot file="reveal.png" alt="Example reveal screen in Invisible Ink" /></a><figcaption>Real app screenshot · reveal effect example</figcaption></figure>
       </details>
     </div>
   </section>
@@ -230,7 +231,7 @@ const base = import.meta.env.BASE_URL;
           </ul>
         </div>
         <div class="showcase__image reveal--right">
-          <a class="ink-shot-link" href={`${base}images/free-draw.png`} aria-label="Open Bring Art to Life — Free Draw mode screenshot"><img src={`${base}images/free-draw.png`} alt="Bring Art to Life — Free Draw mode" class="screenshot" loading="lazy" decoding="async" /></a>
+          <a class="ink-shot-link" href={`${base}images/free-draw.png`} aria-label="Open Bring Art to Life — Free Draw mode screenshot"><Screenshot file="free-draw.png" alt="Bring Art to Life — Free Draw mode" class="screenshot" /></a>
         </div>
       </div>
 
@@ -250,7 +251,7 @@ const base = import.meta.env.BASE_URL;
           </div>
         </div>
         <div class="showcase__image reveal--left">
-          <a class="ink-shot-link" href={`${base}images/reveal.png`} aria-label="Open Reveal the Magic — reveal styles screenshot"><img src={`${base}images/reveal.png`} alt="Reveal the Magic — reveal styles" class="screenshot" loading="lazy" decoding="async" /></a>
+          <a class="ink-shot-link" href={`${base}images/reveal.png`} aria-label="Open Reveal the Magic — reveal styles screenshot"><Screenshot file="reveal.png" alt="Reveal the Magic — reveal styles" class="screenshot" /></a>
         </div>
       </div>
     </div>
@@ -267,7 +268,7 @@ const base = import.meta.env.BASE_URL;
       <div class="games__grid reveal-stagger">
         <a href={`${base}features/`} class="game-card game-card--guess">
           <div class="game-card__visual">
-            <img src={`${base}images/guess-game.png`} alt="Guess What I Drew" loading="lazy" decoding="async" />
+            <Screenshot file="guess-game.png" alt="Guess What I Drew" />
           </div>
           <div class="game-card__content">
             <h3>Guess What I Drew</h3>
@@ -277,7 +278,7 @@ const base = import.meta.env.BASE_URL;
         </a>
         <a href={`${base}features/`} class="game-card game-card--copycat">
           <div class="game-card__visual">
-            <img src={`${base}images/copycat.png`} alt="Copycat Challenge" loading="lazy" decoding="async" />
+            <Screenshot file="copycat.png" alt="Copycat Challenge" />
           </div>
           <div class="game-card__content">
             <h3>Copycat Challenge</h3>
