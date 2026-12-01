@@ -1,0 +1,3 @@
+Owner-requested consolidated website SEO publication — 2026-12-01
+Publish Blind Draw source revision 8414273ed3fcaf834c932168e37b272383776306 with existing build, validation, deployment and owner opt-in checks.
+Only this exact marker can trigger a push-based release. Routine source changes still do not trigger this workflow.
