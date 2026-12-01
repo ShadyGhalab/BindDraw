@@ -4,7 +4,7 @@ import { gameGroups } from '../data/gameModes';
 const base = import.meta.env.BASE_URL;
 ---
 
-<BaseLayout title="Features — Invisible Ink" description="Explore party games, seven arcade games, daily challenges, solo drawing games, and creative tools in Invisible Ink for iPhone and iPad.">
+<BaseLayout title="Drawing Party Games, Daily Challenges & Modes | Invisible Ink" description="Choose a blind drawing game, draw and guess with friends, try memory and speed challenges, or explore seven arcade games in Invisible Ink.">
 
   <!-- ===== PAGE HERO ===== -->
   <section class="page-hero">
@@ -13,13 +13,18 @@ const base = import.meta.env.BASE_URL;
     </div>
     <div class="container text-center">
       <span class="section-label reveal">Features</span>
-      <h1 class="reveal" style="transition-delay: 0.1s;">Find Your Next Favorite</h1>
+      <h1 class="reveal" style="transition-delay: 0.1s;">Drawing games for every mood</h1>
       <p class="page-hero__sub reveal" style="transition-delay: 0.2s;">Party, Arcade &amp; Daily Play. All game modes are free to play.</p>
     </div>
   </section>
 
   <section class="section mode-catalog" aria-label="All game modes">
     <div class="container">
+      <div class="mode-note" aria-labelledby="choose-mode-title">
+        <h2 id="choose-mode-title">Which drawing game should you play?</h2>
+        <p>Want to make friends laugh? Start with <a href="#party">draw-and-guess party games</a> and pass the phone around. For a short challenge on your own, try <a href="#solo">speed or memory drawing</a>. If you want a drawing idea rather than a score, use <a href="#create">Free Draw or the Daily Challenge</a>. The <a href="#arcade">arcade games</a> offer different quick challenges beyond sketching.</p>
+        <p>New to drawing without seeing your lines? <a href={base + "#mini-demo"}>Try the hidden-canvas browser demo</a> before choosing a mode in the app.</p>
+      </div>
       {gameGroups.map(group => (
         <section id={group.id} class="mode-group">
           <h2>{group.title}</h2>
