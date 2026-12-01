@@ -1,6 +1,51 @@
 ---
 import { gameGroups } from '../data/gameModes';
 import { modeProfiles } from '../data/modeProfiles';
+import { Image } from 'astro:assets';
+import partyArtwork from '../assets/party-play.jpg';
+import dailyArtwork from '../assets/daily-play.jpg';
+import art0 from '../assets/modes/guess.jpg';
+import art1 from '../assets/modes/draw-together.jpg';
+import art2 from '../assets/modes/blind-relay.jpg';
+import art3 from '../assets/modes/speed-draw.jpg';
+import art4 from '../assets/modes/copycat.jpg';
+import art5 from '../assets/modes/sound-draw.jpg';
+import art6 from '../assets/modes/free-draw.jpg';
+import art7 from '../assets/modes/secret-sketch.jpg';
+import art8 from '../assets/modes/ink-snake.png';
+import art9 from '../assets/modes/ink-drop-catcher.png';
+import art10 from '../assets/modes/doodle-defense.png';
+import art11 from '../assets/modes/ink-pinball.png';
+import art12 from '../assets/modes/color-chain.png';
+import art13 from '../assets/modes/one-line-wonder.png';
+import art14 from '../assets/modes/ink-orbit.png';
+const modeArtwork: Record<string, typeof partyArtwork> = {
+  'Party Cup': partyArtwork, 'Daily Challenge': dailyArtwork,
+  "Guess What I Drew": art0,
+  "Draw Together": art1,
+  "Blind Relay": art2,
+  "Speed Draw": art3,
+  "Copycat": art4,
+  "Sound Draw": art5,
+  "Free Draw": art6,
+  "Secret Sketch": art7,
+  "Ink Snake": art8,
+  "Ink Drop Catcher": art9,
+  "Doodle Defense": art10,
+  "Ink Pinball": art11,
+  "Color Chain": art12,
+  "One Line Wonder": art13,
+  "Ink Orbit": art14,
+};
+const modeId = (name: string) => 'game-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const contextFor = (name: string, group: string) => {
+  if (group === 'arcade') return 'solo arcade';
+  if (name === 'Guess What I Drew') return 'same-device online';
+  if (name === 'Party Cup') return 'same-device';
+  if (name === 'Draw Together' || name === 'Blind Relay') return 'online';
+  if (name === 'Speed Draw' || name === 'Copycat') return 'solo online';
+  return 'solo';
+};
 const total = gameGroups.reduce((sum, group) => sum + group.modes.length, 0);
 const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'Arcade', create: 'Creative' };
 ---
@@ -16,7 +61,8 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
     </div>
     <div class="explorer-controls" data-explorer-controls hidden>
       <div><label for="mode-search">Search games</label><input id="mode-search" type="search" placeholder="Try memory, party or drawing" autocomplete="off" /></div>
-      <div><label for="mode-category">Play style</label><select id="mode-category"><option value="">All styles</option>{gameGroups.map(group => <option value={group.id}>{labels[group.id]}</option>)}</select></div>
+      <div><label for="mode-category">Game category</label><select id="mode-category"><option value="">All categories</option>{gameGroups.map(group => <option value={group.id}>{labels[group.id]}</option>)}</select></div>
+      <div><label for="mode-context">Who's playing?</label><select id="mode-context"><option value="">Everyone</option><option value="same-device">Together on one phone</option><option value="online">Friends online</option><option value="solo">Playing solo</option><option value="arcade">Arcade</option></select></div>
       <button type="button" data-reset-modes>Reset</button>
     </div>
     <p class="explorer-count" data-mode-count aria-live="polite">{total} games</p>
@@ -27,9 +73,13 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
           <div class="explorer-grid">
             {group.modes.map(([name, description]) => {
               const profile = modeProfiles[name];
-              return <article class="explorer-card" data-mode-card>
+              const art = modeArtwork[name];
+              return <article id={modeId(name)} class="explorer-card" data-mode-card data-mode-context={contextFor(name, group.id)}>
+                <div class:list={['mode-art', group.id === 'arcade' && 'mode-art--arcade']}>
+                  <Image src={art} alt="" width={Math.min(art.width, group.id === 'arcade' ? 144 : 480)} format="webp" loading="lazy" decoding="async" />
+                </div>
                 <span class="mode-format">{profile.format}</span>
-                <h4>{name}</h4>
+                <h4><a class="mode-title-link" href={'#' + modeId(name)}>{name}</a></h4>
                 <p class="mode-promise">{profile.promise}</p>
                 <p>{description}</p>
                 <details><summary>How to start</summary><p>{profile.tip}</p><p class="mode-starter"><strong>Try:</strong> {profile.starter}</p></details>
@@ -49,6 +99,7 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
     const controls = root.querySelector<HTMLElement>('[data-explorer-controls]')!;
     const search = root.querySelector<HTMLInputElement>('#mode-search')!;
     const category = root.querySelector<HTMLSelectElement>('#mode-category')!;
+    const context = root.querySelector<HTMLSelectElement>('#mode-context')!;
     const count = root.querySelector<HTMLElement>('[data-mode-count]')!;
     const empty = root.querySelector<HTMLElement>('[data-mode-empty]')!;
     const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-mode-group]'));
@@ -60,7 +111,9 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
         let groupCount = 0;
         for (const card of group.querySelectorAll<HTMLElement>('[data-mode-card]')) {
           const content = (card.textContent + ' ' + group.dataset.modeGroup).toLowerCase();
-          card.hidden = Boolean(category.value && category.value !== group.dataset.modeGroup) || !terms.every(term => content.includes(term));
+          card.hidden = Boolean(category.value && category.value !== group.dataset.modeGroup) ||
+            Boolean(context.value && !(card.dataset.modeContext || '').split(' ').includes(context.value)) ||
+            !terms.every(term => content.includes(term));
           if (!card.hidden) groupCount++;
         }
         group.hidden = groupCount === 0;
@@ -69,12 +122,15 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
       count.textContent = visible + ' of ' + cards.length + ' games';
       empty.hidden = visible !== 0;
     }
-    function reset() { search.value = ''; category.value = ''; filter(); }
+    function reset() { search.value = ''; category.value = ''; context.value = ''; filter(); }
     search.addEventListener('input', filter);
     category.addEventListener('change', filter);
+    context.addEventListener('change', filter);
     root.querySelector('[data-reset-modes]')?.addEventListener('click', () => { reset(); search.focus(); });
     root.querySelectorAll('[data-group-link]').forEach(link => link.addEventListener('click', reset));
-    window.addEventListener('hashchange', () => { if (groups.some(group => '#' + group.id === location.hash)) reset(); });
+    window.addEventListener('hashchange', () => {
+      if ([...groups, ...cards].some(item => '#' + item.id === location.hash)) reset();
+    });
     controls.hidden = false;
     filter();
   }
@@ -87,7 +143,7 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
   .group-links, .explorer-footer { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0; }
   .group-links a { border: 1px solid #625477; border-radius: 999px; padding: .6rem 1.1rem; color: #f8f5fa; min-height: 44px; }
   .group-links a:hover { background: #2c2237; }
-  .explorer-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 1rem; align-items: end; padding: 1.2rem; border: 1px solid #514363; background: #191421; border-radius: 20px; }
+  .explorer-controls { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 1rem; align-items: end; padding: 1.2rem; border: 1px solid #514363; background: #191421; border-radius: 20px; }
   .explorer-controls label { display: block; color: #f8f5fa; font-weight: 600; margin-bottom: .4rem; }
   .explorer-controls input, .explorer-controls select, .explorer-controls button { width: 100%; font: inherit; color: #f8f5fa; background: #100d16; border: 1px solid #746586; border-radius: 12px; min-height: 48px; padding: .6rem .8rem; }
   .explorer-controls button { cursor: pointer; }
@@ -97,6 +153,15 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
   .explorer-heading p { margin-bottom: 1rem; }
   .explorer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
   .explorer-card { background: #211c31; border: 1px solid #54466b; border-radius: 20px; padding: 1.25rem; display: flex; flex-direction: column; gap: .65rem; min-width: 0; }
+  .explorer-card { scroll-margin-top: 110px; }
+  .explorer-card:target { outline: 2px solid #d7bcff; outline-offset: 3px; }
+  .mode-art { background: #100d16; border-radius: 13px; overflow: hidden; aspect-ratio: 16 / 10; display: grid; place-items: center; }
+  .mode-art img { width: 100%; height: 100%; object-fit: cover; }
+  .mode-art--arcade { background: radial-gradient(ellipse at center, #34214d, #100d16 72%); }
+  .mode-art--arcade img { width: min(45%, 144px); height: auto; object-fit: contain; }
+  .mode-title-link { color: inherit; text-decoration: none; }
+  .mode-title-link:hover, .mode-title-link:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+  @media(max-width: 950px) { .explorer-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .explorer-card h4 { font-size: 1.3rem; color: #f5f0e8; }
   .mode-format { font-size: .82rem; font-weight: 600; color: #cdb3ff; }
   .mode-promise { color: #f5f0e8; font-weight: 600; }

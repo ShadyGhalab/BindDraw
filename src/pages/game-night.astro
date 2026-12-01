@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const plans = [
+  { id: 'one-phone', title: 'One phone, one room', context: '2–8 people · suggested 15 minutes', intro: 'Pass one iPhone or iPad around. Everyone gets a turn, and nobody needs drawing experience.', rounds: [
+    { name: 'Guess What I Drew', id: 'guess-what-i-drew', prompt: 'A cat wearing sunglasses', note: 'One person draws blind; everyone else guesses.' },
+    { name: 'Guess What I Drew', id: 'guess-what-i-drew', prompt: 'A robot eating pizza', note: 'Switch the artist and use a sillier prompt.' },
+    { name: 'Party Cup', id: 'party-cup', prompt: 'Let the app supply its events', note: 'Finish with the built-in competition. Keep the app’s actual scoring separate from these suggested rounds.' }
+  ] },
+  { id: 'online', title: 'Friends in different places', context: 'Online friends · suggested 20 minutes', intro: 'Use the supported online options in the native game. Availability and player counts depend on the mode.', rounds: [
+    { name: 'Draw Together', id: 'draw-together', prompt: 'A castle with a secret garden', note: 'Agree on the subject and contribute to one shared picture.' },
+    { name: 'Copycat', id: 'copycat', prompt: 'Use the game’s reference', note: 'Study the reference and compare your memory drawings.' },
+    { name: 'Blind Relay', id: 'blind-relay', prompt: 'A very strange creature', note: 'Add a part and discover what everyone contributed.' }
+  ] },
+  { id: 'solo', title: 'A little solo creativity', context: 'One player · suggested 10 minutes', intro: 'Take a short creative break, without worrying about how good the drawing looks.', rounds: [
+    { name: 'Free Draw', id: 'free-draw', prompt: 'A tiny dinosaur in a hat', note: 'Draw blind, reveal, and enjoy the result.' },
+    { name: 'Speed Draw', id: 'speed-draw', prompt: 'Use the game’s recognition prompts', note: 'Try a timed round; focus on the outline.' },
+    { name: 'Daily Challenge', id: 'daily-challenge', prompt: 'Open today’s in-app prompt', note: 'End with the actual daily challenge.' }
+  ] }
+];
+---
+<BaseLayout title="Plan a Drawing Game Night | Invisible Ink" description="Choose a three-round drawing game lineup for friends on one phone, online play or a solo creative break. Print or copy a free game-night plan.">
+  <section class="container night-hero">
+    <span class="section-label">Your next game night</span>
+    <h1>Three rounds.<br/><span class="gradient-text">One big reveal.</span></h1>
+    <p>Pick your group and a suggested lineup of Invisible Ink games. These are informal website plans, not official in-app tournaments or guaranteed round times.</p>
+    <div class="night-links"><a class="btn btn--primary" href="https://apps.apple.com/app/id6758377109">Get the iOS app</a><a class="btn btn--secondary" href={base + 'features/#mode-explorer'}>Browse all games</a><a href={base + '#mini-demo'}>Try the web canvas</a></div>
+  </section>
+  <section class="container night-plans" aria-labelledby="night-title">
+    <h2 id="night-title">Choose your lineup</h2>
+    <div class="plan-controls" data-plan-controls hidden>
+      <label for="night-select">Who's playing?</label>
+      <select id="night-select">{plans.map(plan => <option value={plan.id}>{plan.title}</option>)}<option value="all">Show all lineups</option></select>
+      <div class="plan-actions"><button type="button" class="btn btn--secondary" data-copy-plan>Copy lineup</button><button type="button" class="btn btn--secondary" data-print-plan>Print lineup</button></div>
+      <p data-plan-status role="status" aria-live="polite"></p>
+    </div>
+    <div class="plan-grid">
+      {plans.map(plan => <article class="plan-card" data-plan={plan.id}>
+        <span class="plan-tag">{plan.context}</span>
+        <h3>{plan.title}</h3>
+        <p>{plan.intro}</p>
+        <ol class="rounds">{plan.rounds.map(round => <li><h4>{round.name}</h4><p><strong>Try:</strong> {round.prompt}</p><p>{round.note}</p><a class="round-link" href={base + 'features/#game-' + round.id}>See game details</a></li>)}</ol>
+      </article>)}
+    </div>
+  </section>
+  <section class="container night-finish"><h2>Make it your own</h2><p>Change the prompts, repeat a favorite, or swap a round. Want more ideas? Use the drawing challenge guide. The planner does not start matches or collect names, scores or account information.</p><div class="night-links"><a class="btn btn--secondary" href={base + 'drawing-challenge-ideas/'}>More drawing prompts</a><a class="btn btn--secondary" href={base + 'play-guide/'}>First-round guide</a></div></section>
+</BaseLayout>
+<script>
+  const controls = document.querySelector<HTMLElement>('[data-plan-controls]');
+  const select = document.querySelector<HTMLSelectElement>('#night-select');
+  const status = document.querySelector<HTMLElement>('[data-plan-status]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-plan]'));
+  if (controls && select && status && cards.length) {
+    const apply = () => {
+      for (const card of cards) card.hidden = select.value !== 'all' && card.dataset.plan !== select.value;
+      status.textContent = '';
+    };
+    select.addEventListener('change', apply);
+    controls.querySelector('[data-print-plan]')?.addEventListener('click', () => window.print());
+    controls.querySelector('[data-copy-plan]')?.addEventListener('click', async () => {
+      const lineup = cards.filter(card => !card.hidden).map(card => card.innerText).join('\n\n');
+      try { await navigator.clipboard.writeText(lineup); status.textContent = 'Lineup copied.'; }
+      catch { status.textContent = 'Clipboard unavailable. Select the lineup text or use Print lineup.'; }
+    });
+    controls.hidden = false;
+    apply();
+  }
+</script>
+<style>
+  .night-hero { padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 3rem; max-width: 960px; }
+  .night-hero h1 { margin: .8rem 0 1.2rem; }
+  .night-hero p, .night-finish p { max-width: 700px; }
+  .night-links, .plan-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.4rem; }
+  .night-links > a:not(.btn), .round-link { color: #d7bcff; text-decoration: underline; text-underline-offset: .2em; }
+  .night-plans { padding-block: 1.5rem 3rem; }
+  .night-plans [hidden] { display: none !important; }
+  .plan-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: 1.25rem; max-width: 720px; margin: 1.4rem 0; border: 1px solid #625477; border-radius: 18px; background: #191421; }
+  .plan-controls label { font-weight: 700; }
+  .plan-controls select { min-height: 48px; font: inherit; color: #f5f0e8; background: #100d16; border: 1px solid #746586; border-radius: 12px; padding: .6rem .8rem; width: 100%; }
+  .plan-actions { margin-top: .2rem; }
+  .plan-grid { display: grid; gap: 1rem; margin-top: 1.2rem; }
+  .plan-card { border: 1px solid #54466b; background: #211c31; border-radius: 24px; padding: clamp(1.15rem, 4vw, 2rem); }
+  .plan-card h3 { margin: .45rem 0 .75rem; }
+  .plan-tag { color: #d7bcff; font-weight: 600; font-size: .9rem; }
+  .rounds { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.8rem; padding-left: 1.5rem; margin-top: 1.4rem; }
+  .rounds li { padding: .8rem; min-width: 0; border-top: 1px solid #625477; }
+  .rounds h4 { font-size: 1.2rem; margin-bottom: .6rem; }
+  .rounds p + p { margin-top: .5rem; }
+  .round-link { display: inline-block; padding: .6rem 0; min-height: 44px; }
+  .night-finish { padding-bottom: 4rem; }
+  .night-finish h2 { margin-bottom: .75rem; }
+  @media(max-width: 740px) { .rounds { grid-template-columns: 1fr; gap: .5rem; } .night-links .btn, .plan-actions .btn { max-width: 100%; white-space: normal; } }
+  @media print {
+    :global(body), :global(.page-wrapper) { background: #fff !important; color: #111 !important; }
+    :global(.navbar), :global(.footer), :global(.particles), .night-links, .plan-controls, .round-link, .night-finish { display: none !important; }
+    .night-hero { padding: 0; }
+    .night-hero h1, .night-hero p, .night-hero span, .plan-card *, .night-plans h2 { color: #111 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+    .plan-card { background: white; border: 1px solid #888; break-inside: avoid; }
+    .rounds { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>
