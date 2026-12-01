@@ -70,7 +70,7 @@ const currentRoute = (path: string) => Astro.url.pathname.replace(/\/$/, '') ===
             <li><a href={`${baseUrl}`} aria-current={currentRoute(baseUrl + "")}>Home</a></li>
             <li><a href={`${baseUrl}#mini-demo`}>Try drawing</a></li>
             <li><a href={`${baseUrl}#ways-to-play`}>Ways to play</a></li>
-            <li><a href={`${baseUrl}features/`} aria-current={currentRoute(baseUrl + "features/")}>Features</a></li>
+            <li><a href={`${baseUrl}features/`} aria-current={currentRoute(baseUrl + "features/")}>All games</a></li>
             <li><a href={`${baseUrl}beta/`} aria-current={currentRoute(baseUrl + "beta/")}>Android Beta</a></li>
             <li><a href={`${baseUrl}support/`} aria-current={currentRoute(baseUrl + "support/")}>Support</a></li>
             <li>
@@ -104,6 +104,7 @@ const currentRoute = (path: string) => Astro.url.pathname.replace(/\/$/, '') ===
                 <li><a href={`${baseUrl}`}>Home</a></li>
                 <li><a href={`${baseUrl}features/`}>All games</a></li>
                 <li><a href={`${baseUrl}play-guide/`}>How to play</a></li>
+                <li><a href={baseUrl + "play-guide/#browser-studio"}>Browser studio controls</a></li>
                 <li><a href={`${baseUrl}game-night/`}>Game night planner</a></li>
                 <li><a href={baseUrl + "arcade-guide/"}>Arcade field guide</a></li>
                 <li><a href={baseUrl + "gallery/"}>Game preview gallery</a></li>

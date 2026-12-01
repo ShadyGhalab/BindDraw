@@ -60,11 +60,12 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
       </nav>
     </div>
     <div class="explorer-controls" data-explorer-controls hidden>
-      <div><label for="mode-search">Search games</label><input id="mode-search" type="search" placeholder="Try memory, party or drawing" autocomplete="off" /></div>
+      <div><label for="mode-search">Search games</label><input id="mode-search" type="search" maxlength="100" placeholder="Try memory, party or drawing" autocomplete="off" /></div>
       <div><label for="mode-category">Game category</label><select id="mode-category"><option value="">All categories</option>{gameGroups.map(group => <option value={group.id}>{labels[group.id]}</option>)}</select></div>
       <div><label for="mode-context">Who's playing?</label><select id="mode-context"><option value="">Everyone</option><option value="same-device">Together on one phone</option><option value="online">Friends online</option><option value="solo">Playing solo</option><option value="arcade">Arcade</option></select></div>
       <button type="button" data-reset-modes>Reset</button>
     </div>
+    <div class="filter-share" data-filter-share hidden><button type="button" class="btn btn--secondary" data-copy-filter>Copy filtered view</button><p data-filter-status role="status"></p><input type="text" data-filter-fallback aria-label="Shareable game catalog link" readonly hidden /></div>
     <p class="explorer-count" data-mode-count aria-live="polite">{total} games</p>
     <div data-mode-groups>
       {gameGroups.map(group => (
@@ -104,7 +105,31 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
     const empty = root.querySelector<HTMLElement>('[data-mode-empty]')!;
     const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-mode-group]'));
     const cards = groups.flatMap(group => Array.from(group.querySelectorAll<HTMLElement>('[data-mode-card]')));
+    const share = root.querySelector<HTMLElement>('[data-filter-share]')!;
+    const feedback = root.querySelector<HTMLElement>('[data-filter-status]')!;
+    const fallback = root.querySelector<HTMLInputElement>('[data-filter-fallback]')!;
+    const directAnchor = () => [...groups, ...cards].some(item => '#' + item.id === location.hash);
+    const validOption = (select: HTMLSelectElement, value: string | null) => Array.from(select.options).some(option => option.value === value) ? value! : '';
+    if (!directAnchor()) {
+      const params = new URLSearchParams(location.search);
+      search.value = (params.get('q') || '').slice(0, 100);
+      category.value = validOption(category, params.get('category'));
+      context.value = validOption(context, params.get('players'));
+    }
+    function clearShare() { feedback.textContent = ''; fallback.hidden = true; }
+    root.querySelector('[data-copy-filter]')?.addEventListener('click', async () => {
+      clearShare();
+      const url = new URL(location.href);
+      url.search = '';
+      if (search.value.trim()) url.searchParams.set('q', search.value.trim().slice(0, 100));
+      if (category.value) url.searchParams.set('category', category.value);
+      if (context.value) url.searchParams.set('players', context.value);
+      url.hash = 'mode-explorer';
+      try { await navigator.clipboard.writeText(url.href); feedback.textContent = 'Filtered view copied.'; }
+      catch { fallback.value = url.href; fallback.hidden = false; fallback.focus(); fallback.select(); feedback.textContent = 'Copy this selected link manually.'; }
+    });
     function filter() {
+      clearShare();
       const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
       let visible = 0;
       for (const group of groups) {
@@ -132,6 +157,7 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
       if ([...groups, ...cards].some(item => '#' + item.id === location.hash)) reset();
     });
     controls.hidden = false;
+    share.hidden = false;
     filter();
   }
 </script>
@@ -147,6 +173,10 @@ const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'A
   .explorer-controls label { display: block; color: #f8f5fa; font-weight: 600; margin-bottom: .4rem; }
   .explorer-controls input, .explorer-controls select, .explorer-controls button { width: 100%; font: inherit; color: #f8f5fa; background: #100d16; border: 1px solid #746586; border-radius: 12px; min-height: 48px; padding: .6rem .8rem; }
   .explorer-controls button { cursor: pointer; }
+  .filter-share { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin-top:.8rem; }
+  .filter-share p { color:#c0bfc7; }
+  .filter-share p:empty { display:none; }
+  .filter-share input { flex:1 0 100%; min-width:0; padding:.7rem; border:1px solid #746586; border-radius:12px; color:#f8f5fa; background:#100d16; font:inherit; }
   .explorer-count { margin: 1rem 0 2rem; color: #c0bfc7; }
   .explorer-group { scroll-margin-top: 110px; margin-bottom: 3rem; }
   .explorer-heading h3 { margin-bottom: .6rem; font-size: clamp(1.5rem, 3vw, 2rem); }
