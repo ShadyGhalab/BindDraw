@@ -16,7 +16,7 @@ const paths = [
     <h1>Draw blind.<br/><span class="gradient-text">Play your way.</span></h1>
     <p>Invisible Ink is a drawing game, not a drawing exam. Choose a simple starting point, reveal the surprise, and have fun with the result.</p>
     <div class="guide-actions"><a class="btn btn--primary" href={base + '#mini-demo'}>Try the web canvas</a><a class="btn btn--secondary" href={base + 'features/#mode-explorer'}>Find a game</a><a class="btn btn--secondary" href={base + 'game-night/'}>Plan a game night</a></div>
-    <nav class="guide-nav" aria-label="Guide sections"><a href="#first-round">How to play</a><a href="#prompt-deck">Drawing ideas</a><a href="#drawing-tips">Drawing tips</a><a href="#platforms">Where to play</a><a href={base + "arcade-guide/"}>Arcade controls</a><a href={base + "gallery/"}>Game previews</a></nav>
+    <nav class="guide-nav" aria-label="Guide sections"><a href="#first-round">How to play</a><a href="#prompt-deck">Drawing ideas</a><a href="#drawing-tips">Drawing tips</a><a href="#browser-studio">Browser studio controls</a><a href="#platforms">Where to play</a><a href={base + "arcade-guide/"}>Arcade controls</a><a href={base + "gallery/"}>Game previews</a></nav>
   </section>
   <section class="container guide-section" id="first-round">
     <h2>Choose your first round</h2>
@@ -41,6 +41,17 @@ const paths = [
       <article><h3>Draw without a pointer</h3><p>The website demo offers directional buttons for short strokes and a keyboard-operable Reveal control. Native iOS Copycat also has VoiceOver improvements described in the App Store release notes.</p><a class="guide-link" href={base + '#mini-demo'}>Try the accessible web controls →</a></article>
       <article><h3>Play for the reveal</h3><p>Try the same subject twice, make a friend's secret sketch, or save your favorite result to share later. There is no need to make it perfect.</p></article>
     </div>
+  </section>
+  <section class="container guide-section" id="browser-studio">
+    <h2>Make the browser studio your own</h2>
+    <p>These controls belong to the small website demo, not the native app. Your drawing remains in the current page; exports are created on your device.</p>
+    <div class="tip-grid" style="margin-top:1rem">
+      <article><h3>Draw with or without a pointer</h3><p>Use a finger or mouse on the board, or focus a direction button and press arrow keys. Fine, Normal and Long steps change directional line length. Turn on Pen up to move without leaving a line. Pointer drawing is unchanged.</p></article>
+      <article><h3>Experiment without losing your work</h3><p>Undo removes one stroke and Redo restores it. A new stroke replaces redo history. Clear asks before deleting the canvas and its history. Reveal does not delete your drawing.</p></article>
+      <article><h3>Take the surprise with you</h3><p>After revealing, save a scalable SVG or a 1280 × 960 PNG if supported by your browser. Share a prompt at any time: the link includes the prompt choice, not your actual artwork.</p></article>
+      <article><h3>Choose a new idea</h3><p>Choose an animal, place or silly invention theme, then use Next prompt or Surprise me. The website's daily suggestion is separate from the official in-app daily challenge.</p></article>
+    </div>
+    <div class="guide-actions"><a class="btn btn--primary" href={base + '#mini-demo'}>Try the browser studio</a><a class="btn btn--secondary" href={base + 'features/?players=solo#mode-explorer'}>Find solo games</a></div>
   </section>
   <section class="container guide-section" id="platforms">
     <h2>Choose where to play</h2>

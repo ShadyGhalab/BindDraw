@@ -1,3 +1,3 @@
 Owner-requested Blind Draw website publication — 2026-12-01
-Release: arcade-guide-and-preview-gallery-v2
+Release: browser-studio-and-shareable-discovery-v3
 Publish the ten website improvements in this merge via the existing GitHub Pages build and app-link verification workflow. Only updates to this exact marker enable push-based publishing; ordinary source pushes and PRs do not trigger hosted jobs.

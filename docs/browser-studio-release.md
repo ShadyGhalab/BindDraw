@@ -1,0 +1,3 @@
+# Browser studio and shareable discovery
+
+The web demo adds redo, directional step length, pen-up movement, arrow-key controls, PNG export, random prompts, prompt sharing before reveal and a confirmation before clearing. Existing six daily and shared prompt indexes remain stable. New strokes clear the redo stack; no artwork is automatically stored or uploaded. The catalog accepts bounded query parameters and explicitly copies filter links; direct game anchors take precedence. The website guide explains the browser-only tools. Exact native app behavior and existing share routes are unchanged. Public deployment identification is available at `/website-release.json`. The existing publishing workflow is unchanged; run the new Node tests locally after `npm run build`.
