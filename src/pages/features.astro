@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { gameGroups } from '../data/gameModes';
+import ModeExplorer from '../components/ModeExplorer.astro';
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -18,27 +18,8 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-  <section class="section mode-catalog" aria-label="All game modes">
-    <div class="container">
-      <div class="mode-note" aria-labelledby="choose-mode-title">
-        <h2 id="choose-mode-title">Which drawing game should you play?</h2>
-        <p>Want to make friends laugh? Start with <a href="#party">draw-and-guess party games</a> and pass the phone around. For a short challenge on your own, try <a href="#solo">speed or memory drawing</a>. If you want a drawing idea rather than a score, use <a href="#create">Free Draw or the Daily Challenge</a>. The <a href="#arcade">arcade games</a> offer different quick challenges beyond sketching.</p>
-        <p>New to drawing without seeing your lines? <a href={base + "#mini-demo"}>Try the hidden-canvas browser demo</a> before choosing a mode in the app.</p>
-      </div>
-      {gameGroups.map(group => (
-        <section id={group.id} class="mode-group">
-          <h2>{group.title}</h2>
-          <p>{group.subtitle}</p>
-          <div class="mode-grid">
-            {group.modes.map(([name, description]) => (
-              <article class="mode-card"><h3>{name}</h3><p>{description}</p></article>
-            ))}
-          </div>
-        </section>
-      ))}
-      <p class="mode-note">Keep your Journey moving with mode mastery, Ink Seasons, and drawing tournaments. Save your creations and share images, animated GIFs, or reveal videos.</p>
-    </div>
-  </section>
+  <ModeExplorer />
+  <section class="container mode-note feature-guide-note"><h2>More ways to make it yours</h2><p>Explore the native drawing tools, daily streaks, mode mastery, Ink Seasons and tournaments. Save favorite drawings or share images, animated GIFs and reveal videos.</p><p><a href={base + "play-guide/#drawing-tips"}>Get first-round drawing tips →</a></p></section>
 
   <!-- ===== GAME MODES ===== -->
   <section class="section">
@@ -47,7 +28,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Free Draw -->
       <div class="feature-row reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/free-draw.png`} alt="Free Draw" class="screenshot" />
+          <img src={`${base}images/free-draw.png`} alt="Free Draw" class="screenshot" loading="lazy" decoding="async" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-pink);">
@@ -59,8 +40,9 @@ const base = import.meta.env.BASE_URL;
           <ul class="check-list">
             <li>Full color palette with custom colors</li>
             <li>Brush sizes from 1pt to 24pt</li>
-            <li>Eraser, text, stickers, and copy tools</li>
+            <li>Layers, shapes, eraser, text, and stickers</li>
             <li>Save, share, or add to your gallery</li>
+            <li>Apple Pencil support on iPad</li>
           </ul>
         </div>
       </div>
@@ -68,15 +50,15 @@ const base = import.meta.env.BASE_URL;
       <!-- Reveal Styles -->
       <div class="feature-row feature-row--reverse reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/reveal.png`} alt="Reveal the Magic" class="screenshot" />
+          <img src={`${base}images/reveal.png`} alt="Reveal the Magic" class="screenshot" loading="lazy" decoding="async" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-purple);">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.2 4.4 4.9.7-3.5 3.5.8 4.9L10 13.2l-4.4 2.3.8-4.9L3 7.1l4.9-.7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
           </div>
-          <h2>7 Reveal Styles</h2>
+          <h2>Reveal Styles</h2>
           <p class="feature-row__subtitle">Each one a different kind of magic</p>
-          <p>Choose how your art comes to life. Each reveal style transforms the moment from darkness to brilliance in its own unique way.</p>
+          <p>Choose how your art comes to life. Darkroom and Firefly are free; optional Premium unlocks additional effects. Examples below show a selection of reveal styles.</p>
           <div class="reveal-grid">
             <div class="reveal-item">
               <span class="reveal-item__icon">🌙</span>
@@ -134,7 +116,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Guess What I Drew -->
       <div class="feature-row reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/guess-game.png`} alt="Guess What I Drew" class="screenshot" />
+          <img src={`${base}images/guess-game.png`} alt="Guess What I Drew" class="screenshot" loading="lazy" decoding="async" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-blue);">
@@ -142,7 +124,7 @@ const base = import.meta.env.BASE_URL;
           </div>
           <h2>Guess What I Drew</h2>
           <p class="feature-row__subtitle">Pass-and-play multiplayer</p>
-          <p>The ultimate party game. One player draws blind while everyone else tries to guess what it is. Hilarious results guaranteed. Perfect for family game night, parties, or just having fun with friends.</p>
+          <p>Pass the phone around, draw a prompt with hidden ink, and let the other players guess the result. Play with 2–8 people on one device without an internet connection, or choose online play in supported modes.</p>
           <ul class="check-list">
             <li>Pass-and-play on a single device</li>
             <li>300+ drawing prompts across 3 difficulty levels</li>
@@ -155,7 +137,7 @@ const base = import.meta.env.BASE_URL;
       <!-- Copycat Challenge -->
       <div class="feature-row feature-row--reverse reveal">
         <div class="feature-row__image">
-          <img src={`${base}images/copycat.png`} alt="Copycat Challenge" class="screenshot" />
+          <img src={`${base}images/copycat.png`} alt="Copycat Challenge" class="screenshot" loading="lazy" decoding="async" />
         </div>
         <div class="feature-row__content">
           <div class="feature-row__badge" style="--badge-color: var(--accent-cyan);">
@@ -279,7 +261,7 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
-<section class="mode-note"><h2>Blind drawing challenge ideas for friends</h2><p>Try five drawing prompts with a hidden canvas, a guessing game and a group challenge. Use the ideas with paper or Invisible Ink.</p><p><a href="/drawing-challenge-ideas/">Read the guide in English</a> · <a href="/de/drawing-challenge-ideas/" lang="de" hreflang="de">Auf Deutsch lesen</a></p></section>
+<section class="container mode-note feature-guide-note"><h2>Blind drawing challenge ideas for friends</h2><p>Try drawing prompts with a hidden canvas, a guessing game and a group challenge. Use the ideas with paper or Invisible Ink.</p><p><a href="/drawing-challenge-ideas/">Read the guide in English</a> · <a href="/de/drawing-challenge-ideas/" lang="de" hreflang="de">Auf Deutsch lesen</a></p></section>
 </BaseLayout>
 
 <style>
@@ -289,6 +271,10 @@ const base = import.meta.env.BASE_URL;
   .mode-card { padding: 1.5rem; border: 1px solid var(--border-color, #33333f); border-radius: 20px; background: var(--bg-card, #11111c); }
   .mode-card h3 { font-size: 1.15rem; margin-bottom: .75rem; }
   .mode-note { max-width: 800px; }
+  .feature-guide-note { padding-block: 1.5rem 3rem; }
+  .feature-guide-note h2 { margin-bottom: .8rem; }
+  .feature-guide-note p + p { margin-top: .75rem; }
+  .feature-guide-note a { color: #d7bcff; text-decoration: underline; }
 
   .text-center { text-align: center; }
 

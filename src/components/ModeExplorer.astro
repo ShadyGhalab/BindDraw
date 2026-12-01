@@ -1,0 +1,109 @@
+---
+import { gameGroups } from '../data/gameModes';
+import { modeProfiles } from '../data/modeProfiles';
+const total = gameGroups.reduce((sum, group) => sum + group.modes.length, 0);
+const labels: Record<string,string> = { party: 'Party', solo: 'Solo', arcade: 'Arcade', create: 'Creative' };
+---
+<section class="section mode-explorer" id="mode-explorer" aria-labelledby="mode-explorer-title">
+  <div class="container">
+    <div class="explorer-intro">
+      <span class="section-label">Find your next game</span>
+      <h2 id="mode-explorer-title">{total} ways to play</h2>
+      <p>Pick a mood, choose a game and find a simple way to start. Every core game mode is free on iPhone and iPad; optional creative extras are available separately.</p>
+      <nav class="group-links" aria-label="Game categories">
+        {gameGroups.map(group => <a href={'#' + group.id} data-group-link>{labels[group.id]}</a>)}
+      </nav>
+    </div>
+    <div class="explorer-controls" data-explorer-controls hidden>
+      <div><label for="mode-search">Search games</label><input id="mode-search" type="search" placeholder="Try memory, party or drawing" autocomplete="off" /></div>
+      <div><label for="mode-category">Play style</label><select id="mode-category"><option value="">All styles</option>{gameGroups.map(group => <option value={group.id}>{labels[group.id]}</option>)}</select></div>
+      <button type="button" data-reset-modes>Reset</button>
+    </div>
+    <p class="explorer-count" data-mode-count aria-live="polite">{total} games</p>
+    <div data-mode-groups>
+      {gameGroups.map(group => (
+        <section id={group.id} class="explorer-group" data-mode-group={group.id}>
+          <div class="explorer-heading"><h3>{group.title}</h3><p>{group.subtitle}</p></div>
+          <div class="explorer-grid">
+            {group.modes.map(([name, description]) => {
+              const profile = modeProfiles[name];
+              return <article class="explorer-card" data-mode-card>
+                <span class="mode-format">{profile.format}</span>
+                <h4>{name}</h4>
+                <p class="mode-promise">{profile.promise}</p>
+                <p>{description}</p>
+                <details><summary>How to start</summary><p>{profile.tip}</p><p class="mode-starter"><strong>Try:</strong> {profile.starter}</p></details>
+              </article>;
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+    <p data-mode-empty hidden>No matching games. Try another word or reset the filters.</p>
+    <div class="explorer-footer"><a class="btn btn--secondary" href={import.meta.env.BASE_URL + 'play-guide/'}>Open the first-round guide</a><a href={import.meta.env.BASE_URL + '#mini-demo'}>Try the hidden canvas in your browser</a></div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector<HTMLElement>('.mode-explorer');
+  if (root) {
+    const controls = root.querySelector<HTMLElement>('[data-explorer-controls]')!;
+    const search = root.querySelector<HTMLInputElement>('#mode-search')!;
+    const category = root.querySelector<HTMLSelectElement>('#mode-category')!;
+    const count = root.querySelector<HTMLElement>('[data-mode-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-mode-empty]')!;
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-mode-group]'));
+    const cards = groups.flatMap(group => Array.from(group.querySelectorAll<HTMLElement>('[data-mode-card]')));
+    function filter() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const group of groups) {
+        let groupCount = 0;
+        for (const card of group.querySelectorAll<HTMLElement>('[data-mode-card]')) {
+          const content = (card.textContent + ' ' + group.dataset.modeGroup).toLowerCase();
+          card.hidden = Boolean(category.value && category.value !== group.dataset.modeGroup) || !terms.every(term => content.includes(term));
+          if (!card.hidden) groupCount++;
+        }
+        group.hidden = groupCount === 0;
+        visible += groupCount;
+      }
+      count.textContent = visible + ' of ' + cards.length + ' games';
+      empty.hidden = visible !== 0;
+    }
+    function reset() { search.value = ''; category.value = ''; filter(); }
+    search.addEventListener('input', filter);
+    category.addEventListener('change', filter);
+    root.querySelector('[data-reset-modes]')?.addEventListener('click', () => { reset(); search.focus(); });
+    root.querySelectorAll('[data-group-link]').forEach(link => link.addEventListener('click', reset));
+    window.addEventListener('hashchange', () => { if (groups.some(group => '#' + group.id === location.hash)) reset(); });
+    controls.hidden = false;
+    filter();
+  }
+</script>
+<style>
+  .mode-explorer { padding-top: 2rem; }
+  .mode-explorer [hidden] { display: none !important; }
+  .explorer-intro { max-width: 760px; }
+  .explorer-intro h2 { margin: .6rem 0 1rem; }
+  .group-links, .explorer-footer { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1.5rem 0; }
+  .group-links a { border: 1px solid #625477; border-radius: 999px; padding: .6rem 1.1rem; color: #f8f5fa; min-height: 44px; }
+  .group-links a:hover { background: #2c2237; }
+  .explorer-controls { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 1rem; align-items: end; padding: 1.2rem; border: 1px solid #514363; background: #191421; border-radius: 20px; }
+  .explorer-controls label { display: block; color: #f8f5fa; font-weight: 600; margin-bottom: .4rem; }
+  .explorer-controls input, .explorer-controls select, .explorer-controls button { width: 100%; font: inherit; color: #f8f5fa; background: #100d16; border: 1px solid #746586; border-radius: 12px; min-height: 48px; padding: .6rem .8rem; }
+  .explorer-controls button { cursor: pointer; }
+  .explorer-count { margin: 1rem 0 2rem; color: #c0bfc7; }
+  .explorer-group { scroll-margin-top: 110px; margin-bottom: 3rem; }
+  .explorer-heading h3 { margin-bottom: .6rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .explorer-heading p { margin-bottom: 1rem; }
+  .explorer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+  .explorer-card { background: #211c31; border: 1px solid #54466b; border-radius: 20px; padding: 1.25rem; display: flex; flex-direction: column; gap: .65rem; min-width: 0; }
+  .explorer-card h4 { font-size: 1.3rem; color: #f5f0e8; }
+  .mode-format { font-size: .82rem; font-weight: 600; color: #cdb3ff; }
+  .mode-promise { color: #f5f0e8; font-weight: 600; }
+  .explorer-card p { color: #c0bfc7; font-size: .97rem; }
+  .explorer-card details { margin-top: auto; border-top: 1px solid #54466b; padding-top: .5rem; }
+  .explorer-card summary { cursor: pointer; min-height: 44px; padding: .55rem 0; color: #d7bcff; font-weight: 600; }
+  .explorer-card details p + p { margin-top: .55rem; }
+  .explorer-footer > a:last-child { color: #d7bcff; text-decoration: underline; }
+  @media(max-width: 620px) { .explorer-controls { grid-template-columns: 1fr; gap: .7rem; } .explorer-card { padding: 1.1rem; } }
+</style>

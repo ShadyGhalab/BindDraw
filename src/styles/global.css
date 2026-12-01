@@ -6,21 +6,21 @@
 /* --- CSS Custom Properties --- */
 :root {
   /* Colors */
-  --bg-primary: #06060c;
-  --bg-secondary: #0c0c18;
-  --bg-card: #10101e;
-  --bg-card-hover: #16162a;
+  --bg-primary: #08050f;
+  --bg-secondary: #100d16;
+  --bg-card: #191421;
+  --bg-card-hover: #231b2d;
   --bg-glass: rgba(16, 16, 30, 0.7);
 
-  --text-primary: #f0f0f5;
-  --text-secondary: #9898b0;
-  --text-muted: #5a5a78;
+  --text-primary: #f8f5fa;
+  --text-secondary: #b8b0c0;
+  --text-muted: #a7a0b0;
 
-  --accent-pink: #ff6b9d;
-  --accent-purple: #a855f7;
-  --accent-blue: #3b82f6;
-  --accent-cyan: #22d3ee;
-  --accent-gold: #fbbf24;
+  --accent-pink: #f0448f;
+  --accent-purple: #af4fdc;
+  --accent-blue: #38bdf8;
+  --accent-cyan: #2ed1e6;
+  --accent-gold: #e8c56a;
   --accent-green: #34d399;
 
   --glow-pink: rgba(255, 107, 157, 0.4);
@@ -406,3 +406,9 @@ body:not(.reveal-enhanced) :is(.reveal,.reveal--glow,.reveal--left,.reveal--righ
   :is(.reveal,.reveal--glow,.reveal--left,.reveal--right,.reveal-stagger > *) { opacity:1!important;transform:none!important;filter:none!important;transition:none!important; }
   .particle { display:none;animation:none; }
 }
+
+/* Native-inspired graphite/violet surfaces; action contrast and keyboard focus. */
+.btn--primary { background: #7831aa; color: #fff; }
+.btn--primary:hover { background: #8540b5; }
+:where(a,button,input,select,summary):focus-visible { outline: 3px solid #d7bcff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

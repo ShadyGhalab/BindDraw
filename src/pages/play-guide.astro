@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL;
+const prompts = ['A cat wearing sunglasses','A tiny robot','A rocket heading to the moon','A pizza with a face','A sleepy dragon','A castle on a cloud','A cup of coffee','A surprised octopus','A dancing cactus','A bicycle with square wheels','A house in a tree','A penguin with an umbrella'];
+const paths = [
+  { title: 'Party night, one phone', tag: '2–8 players · offline Guess', image: 'guess-game.png', alt: 'Guess What I Drew app screenshot', steps: ['Open Guess What I Drew in the iPhone or iPad app.', 'Choose a prompt. Draw while your friends look away.', 'Reveal and let the group guess. Pass the phone to the next player.'], link: 'features/#party', label: 'Explore party games' },
+  { title: 'Friends in different places', tag: 'Online · supported modes', image: 'android/online.png', alt: 'Android beta online play preview', steps: ['Choose an online mode such as Draw Together or Blind Relay in the iOS app.', 'Invite a friend with the available online options or choose a quick match where supported.', 'Build a shared picture, or reveal the creature you made together.'], link: 'features/#party', label: 'Explore online modes' },
+  { title: 'A quick solo challenge', tag: 'Memory · speed', image: 'copycat.png', alt: 'Copycat Challenge app screenshot', steps: ['Try Copycat: study the reference and sketch it from memory.', 'Or try Speed Draw and race the timer with recognizable shapes.', 'Reveal your result and practice one improvement next time.'], link: 'features/#solo', label: 'Explore solo challenges' },
+  { title: 'Your own little art studio', tag: 'Creative · at your pace', image: 'free-draw.png', alt: 'Free Draw app screenshot', steps: ['Choose Free Draw, a color and a brush.', 'Make a simple picture. Try a different drawing style, then reveal it.', 'Save your favorite result or share the surprise with a friend.'], link: 'features/#create', label: 'Explore creative modes' }
+];
+---
+<BaseLayout title="How to Play Blind Drawing Games | Invisible Ink" description="Start your first blind drawing game: offline party play, online drawing with friends, memory challenges and creative prompts.">
+  <section class="guide-hero container">
+    <span class="section-label">First-round guide</span>
+    <h1>Draw blind.<br/><span class="gradient-text">Play your way.</span></h1>
+    <p>Invisible Ink is a drawing game, not a drawing exam. Choose a simple starting point, reveal the surprise, and have fun with the result.</p>
+    <div class="guide-actions"><a class="btn btn--primary" href={base + '#mini-demo'}>Try the web canvas</a><a class="btn btn--secondary" href={base + 'features/#mode-explorer'}>Find a game</a></div>
+    <nav class="guide-nav" aria-label="Guide sections"><a href="#first-round">How to play</a><a href="#prompt-deck">Drawing ideas</a><a href="#drawing-tips">Drawing tips</a><a href="#platforms">Where to play</a></nav>
+  </section>
+  <section class="container guide-section" id="first-round">
+    <h2>Choose your first round</h2>
+    <div class="guide-grid">
+      {paths.map(path => <article class="guide-card">
+        <a class="guide-shot" href={base + 'images/' + path.image} aria-label={'Open ' + path.alt}><img src={base + 'images/' + path.image} alt={path.alt} loading="lazy" decoding="async" /></a>
+        <div class="guide-card-copy"><span class="guide-tag">{path.tag}</span>{path.image.startsWith("android/") && <p class="guide-platform-note">Image: Android beta preview</p>}<h3>{path.title}</h3><ol>{path.steps.map(step => <li>{step}</li>)}</ol><a class="guide-link" href={base + path.link}>{path.label} →</a></div>
+      </article>)}
+    </div>
+  </section>
+  <section class="container guide-section" id="prompt-deck">
+    <div class="prompt-panel">
+      <div><span class="section-label">Website prompt deck</span><h2>What should I draw?</h2><p>Pick an idea and try it in Free Draw, on paper, or with the browser demo. These are website suggestions, not today's official in-app challenge.</p><div class="guide-actions"><a class="btn btn--secondary" href={base + '#mini-demo'}>Open the web canvas</a><a class="guide-link" href={base + 'drawing-challenge-ideas/'}>More drawing ideas →</a></div></div>
+      <div class="prompt-picker"><p class="prompt-current" aria-live="polite" data-current-prompt>{prompts[0]}</p><button class="btn btn--primary" type="button" data-next-prompt hidden>Next idea</button><details><summary>Browse all {prompts.length} ideas</summary><ul>{prompts.map(prompt => <li data-guide-prompt>{prompt}</li>)}</ul></details></div>
+    </div>
+  </section>
+  <section class="container guide-section" id="drawing-tips">
+    <h2>Make the surprise even better</h2>
+    <div class="tip-grid">
+      <article><h3>Start with the outline</h3><p>Think of a cat as a circle, triangles and a few lines. Large simple shapes are easier to remember when your ink is hidden.</p></article>
+      <article><h3>Change the experience</h3><p>Explore drawing styles such as Blind, Fade Away and Ink Limit in the iOS app. The reveal effect changes how your finished art appears.</p></article>
+      <article><h3>Draw without a pointer</h3><p>The website demo offers directional buttons for short strokes and a keyboard-operable Reveal control. Native iOS Copycat also has VoiceOver improvements described in the App Store release notes.</p><a class="guide-link" href={base + '#mini-demo'}>Try the accessible web controls →</a></article>
+      <article><h3>Play for the reveal</h3><p>Try the same subject twice, make a friend's secret sketch, or save your favorite result to share later. There is no need to make it perfect.</p></article>
+    </div>
+  </section>
+  <section class="container guide-section" id="platforms">
+    <h2>Choose where to play</h2>
+    <div class="platform-grid">
+      <article><h3>iPhone &amp; iPad</h3><p>Core game modes are free, with optional lifetime Premium. Secret sketches can also be shared through iMessage.</p><a class="btn btn--primary" href="https://apps.apple.com/app/id6758377109">Get the iOS app</a></article>
+      <article><h3>Android beta</h3><p>The Android test requires Google Play testing access. Game availability and controls can differ from iOS.</p><a class="btn btn--secondary" href={base + 'beta/'}>Join the beta</a></article>
+      <article><h3>Browser</h3><p>Try the local hidden canvas on this site or open the separate full browser game. Features may differ from the native app.</p><a class="btn btn--secondary" href="https://blind-draw-c6ee2.web.app">Open browser game</a></article>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  const ideas = Array.from(document.querySelectorAll<HTMLElement>('[data-guide-prompt]')).map(el => el.textContent?.trim() ?? '').filter(Boolean);
+  const output = document.querySelector<HTMLElement>('[data-current-prompt]');
+  const next = document.querySelector<HTMLButtonElement>('[data-next-prompt]');
+  if (next && output && ideas.length > 1) {
+    let index = 0;
+    next.hidden = false;
+    next.addEventListener('click', () => { index = (index + 1) % ideas.length; output.textContent = ideas[index]; });
+  }
+</script>
+<style>
+  .guide-hero { padding-top: clamp(8rem, 16vw, 12rem); padding-bottom: 3rem; max-width: 1000px; }
+  .guide-hero h1 { margin: 1rem 0 1.2rem; }
+  .guide-hero p { max-width: 700px; }
+  .guide-actions, .guide-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin-top: 1.5rem; }
+  .guide-nav a { color: #d7bcff; padding: .6rem .9rem; border: 1px solid #625477; border-radius: 999px; min-height: 44px; }
+  .guide-section { padding-top: 2rem; padding-bottom: 3.5rem; scroll-margin-top: 100px; }
+  .guide-section > h2 { margin-bottom: 1.5rem; }
+  .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .guide-card { min-width: 0; border-radius: 24px; border: 1px solid #54466b; background: #211c31; overflow: hidden; display: grid; grid-template-columns: minmax(100px, 30%) 1fr; }
+  .guide-shot { display: flex; align-items: center; justify-content: center; background: #100d16; padding: 1rem; }
+  .guide-shot img { max-height: 250px; width: auto; height: auto; object-fit: contain; border-radius: 10px; }
+  .guide-card-copy { padding: 1.25rem; min-width: 0; }
+  .guide-platform-note { font-size: .78rem; color: #c0bfc7; }
+  .guide-tag { font-size: .8rem; font-weight: 600; color: #d7bcff; }
+  .guide-card h3 { font-size: 1.35rem; margin: .5rem 0 .9rem; }
+  .guide-card ol { padding-left: 1.25rem; color: #c0bfc7; }
+  .guide-card li + li { margin-top: .55rem; }
+  .guide-link { display: inline-block; color: #d7bcff; text-decoration: underline; padding: .55rem 0; margin-top: .35rem; }
+  .prompt-panel { border: 1px solid #625477; border-radius: 24px; background: #191421; padding: clamp(1.25rem, 4vw, 2.5rem); display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.5rem; }
+  .prompt-panel h2 { margin: .7rem 0 1rem; }
+  .prompt-picker { border: 1px solid #625477; border-radius: 20px; padding: 1.25rem; background: #100d16; }
+  .prompt-current { color: #f5f0e8; font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; min-height: 3.5rem; }
+  .prompt-picker summary { cursor: pointer; color: #d7bcff; padding: .7rem 0; min-height: 44px; }
+  .prompt-picker ul { margin-left: 1.3rem; color: #c0bfc7; }
+  .prompt-picker [hidden] { display: none !important; }
+  .tip-grid, .platform-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 250px),1fr)); gap: 1rem; }
+  .tip-grid article, .platform-grid article { border: 1px solid #54466b; background: #191421; border-radius: 20px; padding: 1.3rem; }
+  .tip-grid h3, .platform-grid h3 { font-size: 1.3rem; margin-bottom: .75rem; }
+  .platform-grid article { display: flex; flex-direction: column; gap: .85rem; align-items: flex-start; }
+  .platform-grid article a { margin-top: auto; }
+  @media(max-width: 900px) { .guide-grid { grid-template-columns: 1fr; } }
+  @media(max-width: 640px) { .guide-card { grid-template-columns: 1fr; } .guide-shot img { max-height: 220px; } .prompt-panel { grid-template-columns: 1fr; } .guide-actions .btn { max-width: 100%; white-space: normal; } }
+</style>
