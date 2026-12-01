@@ -28,10 +28,10 @@ const shots: Record<string, ImageMetadata> = {
   "discord/06-arcade.png": shot11,
 };
 interface Props { file: string; alt: string; class?: string; sizes?: string; }
-const { file, alt, class: className, sizes = '(max-width: 640px) 90vw, 360px' } = Astro.props;
+const { file, alt, class: className, sizes = '(max-width: 640px) 90vw, 360px', ...rest } = Astro.props;
 const source = shots[file];
 if (!source) throw new Error('Unmapped screenshot: ' + file);
 const width = Math.min(720, source.width);
 const widths = [...new Set([320, 480, width].filter(value => value <= width))];
 ---
-<Image src={source} alt={alt} class={className} format="webp" width={width} widths={widths} sizes={sizes} loading="lazy" decoding="async" />
+<Image {...rest} src={source} alt={alt} class={className} format="webp" width={width} widths={widths} sizes={sizes} loading="lazy" decoding="async" />

@@ -23,4 +23,4 @@ test('existing shared prompt indexes remain stable and new themes are available'
   assert.ok(js.includes('Math.floor(now.getTime()/86400000)%6'));
   assert.ok(js.includes('animals:[0,3,5,6,7,8]'));
 });
-test('release fingerprint', () => assert.equal(JSON.parse(read('dist/website-release.json')).release, 'arcade-guide-and-preview-gallery-v2'));
+test('release fingerprint', () => assert.deepEqual(JSON.parse(read('dist/website-release.json')), JSON.parse(read('public/website-release.json'))));
