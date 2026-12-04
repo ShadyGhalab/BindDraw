@@ -6,7 +6,7 @@ const smallIcon = await getImage({src: appIcon, width: 176, format: 'webp'});
 const oneLink = import.meta.env.PUBLIC_APPSFLYER_ONELINK_URL?.trim() || 'https://blinddraw.onelink.me/hJLi/private-match';
 const appStoreURL = 'https://apps.apple.com/app/id6758377109';
 ---
-<BaseLayout title="Your Daily Drawing Challenge — Invisible Ink" description="Play the same daily drawing challenge as your friend in Invisible Ink on iPhone and iPad.">
+<BaseLayout title="Your Daily Drawing Challenge — Invisible Ink" description="Play the same daily drawing challenge as your friend in Invisible Ink on iPhone and iPad." noindex>
   <section class="daily-invite container">
     <img src={smallIcon.src} width="88" height="88" alt="" />
     <p class="section-label">Your turn to draw</p>
@@ -30,7 +30,7 @@ const appStoreURL = 'https://apps.apple.com/app/id6758377109';
     const install = document.getElementById('install-daily');
     if (valid) {
       const app = new URL('invisibleink://daily-challenge');
-      const web = new URL('/daily-challenge', location.origin);
+      const web = new URL('/daily-challenge/', location.origin);
       keys.forEach(key => { app.searchParams.set(key, values[key]); web.searchParams.set(key, values[key]); });
       open?.setAttribute('href', app.href);
       open?.removeAttribute('aria-disabled');

@@ -36,7 +36,7 @@ const appsFlyerOneLinkURL = import.meta.env.PUBLIC_APPSFLYER_ONELINK_URL?.trim()
 const fallbackAppURL = `invisibleink://match/${mode}`;
 ---
 
-<BaseLayout title={`Join ${modeName} — Invisible Ink`}>
+<BaseLayout title={`Join ${modeName} — Invisible Ink`} noindex>
   <section class="match-invite">
     <div class="match-invite__glow" aria-hidden="true"></div>
     <div class="match-invite__card">
@@ -64,7 +64,7 @@ const fallbackAppURL = `invisibleink://match/${mode}`;
     }
     const code = /^[1-9][0-9]{3}$/.test(rawCode) ? rawCode : '';
     const appURL = `invisibleink://match/${mode}${code ? `?code=${code}` : ''}`;
-    const webURL = `${window.location.origin}/match/${mode}${code ? `?code=${code}` : ''}`;
+    const webURL = `${window.location.origin}/match/${mode}/${code ? `?code=${code}` : ''}`;
     const openAppLink = document.getElementById('open-app-link');
     const getAppLink = document.getElementById('get-app-link');
     const codeElement = document.getElementById('match-code');

@@ -40,7 +40,7 @@ export const config = {
   "domain": "https://blinddraw.ink",
   "name": "Invisible Ink",
   "pkg": "com.tendonlife.invisibleink",
-  "icon": "/images/app-icon.png",
+  "icon": "/images/app-icon-192.png",
   "art": "/images/app-icon.png",
   "privacy": "/privacy/",
   "email": "support@blinddraw.ink",

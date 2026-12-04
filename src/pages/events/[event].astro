@@ -53,7 +53,7 @@ const appsFlyerOneLinkURL = import.meta.env.PUBLIC_APPSFLYER_ONELINK_URL?.trim()
 const fallbackAppURL = `invisibleink://events/${eventSlug}`;
 ---
 
-<BaseLayout title={`${details.title} — Invisible Ink`} description={details.body} image="/images/events/creative-canvas-cup-card.jpg">
+<BaseLayout title={`${details.title} — Invisible Ink`} description={details.body} image="/images/events/creative-canvas-cup-card.jpg" noindex>
   <section class="event-invite" style={`--event-accent: ${details.accent}`}>
     <div class="event-invite__glow" aria-hidden="true"></div>
     <div class="event-invite__card">
