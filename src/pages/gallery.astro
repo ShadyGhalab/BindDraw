@@ -54,7 +54,7 @@ const previews = [
 ];
 ---
 <BaseLayout title="Invisible Ink Game Preview Gallery | Blind Draw" description="Browse original Invisible Ink game preview artwork, drawing challenges, multiplayer, arcade and Android beta screens. Open original images for a closer look.">
-  <section class="container gallery-hero"><span class="section-label">From the game</span><h1>See what you'll <span class="gradient-text">play.</span></h1><p>Explore the game's existing promotional artwork and Android beta previews. These are preview images, not live gameplay; screen layouts can vary by version and device.</p><div class="gallery-actions"><a class="btn btn--primary" href={base + 'features/'}>Explore all 17 games</a><a class="btn btn--secondary" href={base + '#mini-demo'}>Try blind drawing</a></div></section>
+  <section class="container gallery-hero"><span class="section-label">From the game</span><h1>See what you'll <span class="gradient-text">play.</span></h1><p>Screens from Free Draw, Speed Draw, Copycat, the daily challenge, online play and the arcade.</p><div class="gallery-actions"><a class="btn btn--primary" href={base + 'features/'}>Explore all 17 games</a><a class="btn btn--secondary" href={base + '#mini-demo'}>Try blind drawing</a></div></section>
   <section class="container gallery-section" aria-labelledby="gallery-title"><h2 id="gallery-title">Drawing, party and arcade previews</h2><div class="gallery-grid">
     {previews.map(([file,title,description,link]) => <figure class="gallery-card" data-preview>
       <a class="gallery-image" href={base + 'images/' + file} aria-label={'Open original ' + title + ' preview'}><Screenshot file={file} alt={title + ' game preview artwork'} sizes="(max-width: 620px) 85vw, (max-width: 960px) 45vw, 300px" /></a>

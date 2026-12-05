@@ -301,6 +301,7 @@ export function renderPage(config,catalog,keys,invitationLabels,funnelLabels,art
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${config.kind==='ink'?'#100c1e':'#1b1026'}"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, follow">
 <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${pageUrl}">
 ${alternate}
 <link rel="alternate" hreflang="x-default" href="${config.domain}/beta/">
