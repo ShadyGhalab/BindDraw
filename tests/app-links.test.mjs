@@ -5,14 +5,15 @@ import vm from 'node:vm';
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const association = JSON.parse(read('../public/.well-known/assetlinks.json'));
+const appleAssociations = ['../public/apple-app-site-association', '../public/.well-known/apple-app-site-association'].map(read);
 const landing = read('../public/match/invite.js');
 const html = read('../public/match/index.html');
 const legacy = read('../src/pages/match/[mode].astro');
 const modes = ['guess', 'guesslive', 'copycat', 'copycatlive', 'speeddraw', 'speeddrawlive', 'blindrelay', 'collab'];
 
-function render(search) {
+function render(search, userAgent = 'Mozilla/5.0 (Linux; Android 15; Pixel 9)') {
   const nodes = Object.fromEntries(['title', 'message', 'code', 'actions', 'app', 'browser'].map((id) => [id, { hidden: true }]));
-  vm.runInNewContext(landing, { window: { location: { search } }, document: { getElementById: (id) => nodes[id] }, URLSearchParams });
+  vm.runInNewContext(landing, { window: { location: { search } }, navigator: { userAgent }, document: { getElementById: (id) => nodes[id] }, URLSearchParams });
   return nodes;
 }
 
@@ -41,9 +42,26 @@ test('all eight modes provide native and browser links with the original code', 
     assert.equal(nodes.actions.hidden, false);
     assert.equal(nodes.code.textContent, '7Y4JDP');
     assert.equal(nodes.app.href, 'invisibleink://match/' + mode + '?code=7Y4JDP');
-    assert.equal(nodes.browser.href, 'https://blind-draw-c6ee2.web.app/match/' + mode + '?code=7Y4JDP');
+    assert.equal(nodes.browser.href, 'https://play.blinddraw.ink/match/' + mode + '?code=7Y4JDP');
   }
   assert.ok(html.includes('src="/match/invite.js"'));
+  // Android is in closed testing: the store page isn't public yet.
+  assert.ok(html.includes('href="/beta/"'));
+  assert.ok(!html.includes('play.google.com/store'));
+});
+
+test('an iPhone gets the browser game, not the iPhone app that cannot join these codes', () => {
+  const nodes = render('?mode=guess&code=7Y4JDP', 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X)');
+  assert.equal(nodes.app.hidden, true);
+  assert.equal(nodes.browser.href, 'https://play.blinddraw.ink/match/guess?code=7Y4JDP');
+});
+
+test('iPhone app links open only 4-digit party codes, so 6-character web invites stay on the web', () => {
+  assert.equal(appleAssociations[0], appleAssociations[1]);
+  const { components } = JSON.parse(appleAssociations[0]).applinks.details[0];
+  const match = components.filter((c) => c['/'] === '/match/*');
+  assert.equal(match.length, 1);
+  assert.deepEqual(match[0]['?'], { code: '????' });
 });
 
 test('legacy links keep four-digit iOS invitations and redirect six-character Firebase invitations', () => {
@@ -65,5 +83,5 @@ test('invalid and injected query values cannot produce arbitrary destinations', 
   for (const query of ['?mode=__proto__&code=7Y4JDP', '?mode=speeddraw&code=1234', '?mode=https://evil.example&code=7Y4JDP']) {
     assert.equal(render(query).actions.hidden, true);
   }
-  assert.equal(render('?mode=speeddraw&code=7Y4JDP&next=https://evil.example').browser.href, 'https://blind-draw-c6ee2.web.app/match/speeddraw?code=7Y4JDP');
+  assert.equal(render('?mode=speeddraw&code=7Y4JDP&next=https://evil.example').browser.href, 'https://play.blinddraw.ink/match/speeddraw?code=7Y4JDP');
 });

@@ -22,7 +22,8 @@
           },
           {
             "/": "/match/*",
-            "comment": "Private match invite links"
+            "?": { "code": "????" },
+            "comment": "iPhone private match invites (4-digit Game Center party codes). Android and web invites carry 6-character codes and stay on the web."
           },
           {
             "/": "/daily-challenge/*",

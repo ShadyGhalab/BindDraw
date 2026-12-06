@@ -25,7 +25,10 @@
   message.textContent = "Open the app or join the game in your browser.";
   document.getElementById("code").textContent = code;
   const matchPath = "match/" + mode + "?code=" + code;
-  document.getElementById("app").href = "invisibleink://" + matchPath;
-  document.getElementById("browser").href = "https://blind-draw-c6ee2.web.app/" + matchPath;
+  // Only the Android app joins these codes; the iPhone app plays on Game Center.
+  const app = document.getElementById("app");
+  if (/Android/i.test(navigator.userAgent)) app.href = "invisibleink://" + matchPath;
+  else app.hidden = true;
+  document.getElementById("browser").href = "https://play.blinddraw.ink/" + matchPath;
   document.getElementById("actions").hidden = false;
 })();
