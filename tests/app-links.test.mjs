@@ -85,3 +85,15 @@ test('invalid and injected query values cannot produce arbitrary destinations', 
   }
   assert.equal(render('?mode=speeddraw&code=7Y4JDP&next=https://evil.example').browser.href, 'https://play.blinddraw.ink/match/speeddraw?code=7Y4JDP');
 });
+
+test('the App Clip is associated with the site and offered on every invite page', () => {
+  for (const file of appleAssociations) {
+    assert.deepEqual(JSON.parse(file).appclips, { apps: ['EZKTHB6PL9.TendonLife.Invisible-Ink.Clip'] });
+  }
+  const banner = 'app-id=6758377109, app-clip-bundle-id=TendonLife.Invisible-Ink.Clip, app-clip-display=card';
+  // Messages reads the page without running scripts, so the card's tag has to be in the HTML itself.
+  assert.ok(html.includes(`<meta name="apple-itunes-app" content="${banner}">`));
+  assert.ok(legacy.includes('noindex appClip>'));
+  const layout = read('../src/layouts/BaseLayout.astro');
+  assert.ok(layout.includes(`appClip ? "${banner}" : "app-id=6758377109"`));
+});
