@@ -79,7 +79,7 @@ const currentRoute = (path: string) => Astro.url.pathname.replace(/\/$/, '') ===
             <li><a href={`${baseUrl}beta/`} aria-current={currentRoute(baseUrl + "beta/")}>Android Beta</a></li>
             <li><a href={`${baseUrl}support/`} aria-current={currentRoute(baseUrl + "support/")}>Support</a></li>
             <li>
-              <a href="https://apps.apple.com/app/id6758377109" class="btn btn--primary btn--sm" target="_blank" rel="noopener">
+              <a href={`${baseUrl}get/`} class="btn btn--primary btn--sm" aria-current={currentRoute(baseUrl + "get/")}>
                 Download
               </a>
             </li>
@@ -107,6 +107,7 @@ const currentRoute = (path: string) => Astro.url.pathname.replace(/\/$/, '') ===
               <h2>Explore</h2>
               <ul>
                 <li><a href={`${baseUrl}`}>Home</a></li>
+                <li><a href={`${baseUrl}get/`}>Get the app</a></li>
                 <li><a href={`${baseUrl}features/`}>All games</a></li>
                 <li><a href={`${baseUrl}play-guide/`}>How to play</a></li>
                 <li><a href={baseUrl + "play-guide/#browser-studio"}>Browser studio controls</a></li>
