@@ -30,3 +30,27 @@ test('the download page is reachable from the nav, the footer, the sitemap and /
   assert.match(read('dist/sitemap.xml'), /https:\/\/blinddraw\.ink\/get\//);
   assert.match(read('dist/download/index.html'), /\/get\//);
 });
+
+/** A JPEG's pixel size, from its first start-of-frame marker. */
+function jpegSize(path) {
+  const bytes = readFileSync(path);
+  for (let i = 2; i < bytes.length - 9; ) {
+    const marker = bytes[i + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return { width: bytes.readUInt16BE(i + 7), height: bytes.readUInt16BE(i + 5) };
+    i += 2 + bytes.readUInt16BE(i + 2);
+  }
+  throw new Error(path + ' has no frame header');
+}
+
+test('the share card states its real size and says what it shows, so social apps preview it on the first share', () => {
+  const page = read('dist/get/index.html');
+  const { width, height } = jpegSize('dist/get/share-card.jpg');
+  assert.equal(width, 1200);
+  assert.equal(height, 630);
+  assert.match(page, new RegExp(`<meta property="og:image:width" content="${width}"`));
+  assert.match(page, new RegExp(`<meta property="og:image:height" content="${height}"`));
+  assert.match(page, /<meta property="og:image:alt" content="Invisible Ink: Draw in the dark\. Reveal the mess\.[^"]+"/);
+  assert.match(page, /<meta name="twitter:image:alt" content="Invisible Ink: Draw in the dark\. Reveal the mess\.[^"]+"/);
+  // Pages without a stated size leave the tags out rather than guess.
+  assert.doesNotMatch(read('dist/index.html'), /og:image:(width|height|alt)/);
+});
