@@ -45,9 +45,9 @@ test('all eight modes provide native and browser links with the original code', 
     assert.equal(nodes.browser.href, 'https://play.blinddraw.ink/match/' + mode + '?code=7Y4JDP');
   }
   assert.ok(html.includes('src="/match/invite.js"'));
-  // Android is in closed testing: the store page isn't public yet.
-  assert.ok(html.includes('href="/beta/"'));
-  assert.ok(!html.includes('play.google.com/store'));
+  // Android is on Google Play (production since 2026-12-12), so invitations offer the public listing.
+  assert.ok(html.includes('href="https://play.google.com/store/apps/details?id=com.tendonlife.invisibleink"'));
+  assert.ok(!html.includes('href="/beta/"'));
 });
 
 test('an iPhone gets the browser game, not the iPhone app that cannot join these codes', () => {

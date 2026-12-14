@@ -28,20 +28,23 @@ test('all localized pages are complete and reproducible',()=>{
     for(const l of config.locales) assert.ok(html.includes('href="/beta/'+l+'/"'));
   }
 });
-test('all local artwork and assets exist; homepage links to beta',()=>{
+test('all local artwork and assets exist; the site sends Android players to Google Play, not the beta',()=>{
   const publicRoot = join(root,'public');
   for(const path of [config.icon,config.art,'/beta/beta.css','/beta/locale.js','/beta/invite-qr.svg']){
     assert.ok(existsSync(join(publicRoot,path)),path);
   }
-  const homepage = readFileSync(join(root,'src/layouts/BaseLayout.astro'),'utf8');
-  assert.ok(homepage.includes('beta/'));
+  const layout = readFileSync(join(root,'src/layouts/BaseLayout.astro'),'utf8');
+  assert.ok(!layout.includes('beta/'));
+  assert.ok(layout.includes('googlePlayLink'));
 });
 test('Astro publishes every static localized page',()=>{
   for(const path of Object.keys(outputs())) {
     const built=path.replace(/^public\//,'dist/');
     assert.equal(readFileSync(join(root,built),'utf8'),readFileSync(join(root,path),'utf8'));
   }
-  assert.ok(readFileSync(join(root,'dist/index.html'),'utf8').includes('href="/beta/"'));
+  const home = readFileSync(join(root,'dist/index.html'),'utf8');
+  assert.ok(!home.includes('href="/beta/"'));
+  assert.ok(home.includes('href="https://play.google.com/store/apps/details?id=com.tendonlife.invisibleink'));
 });
 
 test('every invitation includes direct opt-in, private checklist, native sharing and verified QR asset',()=>{

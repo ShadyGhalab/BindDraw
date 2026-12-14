@@ -1,0 +1,49 @@
+---
+/**
+ * "Get it on Google Play": Invisible Ink's public Play listing (production since 2026-12-12).
+ * Google's badge art carries its own transparent margin, so it is cropped to line up with the
+ * 54 px App Store badge. `campaign` tags the install in Play Console's acquisition reports.
+ */
+export const googlePlayURL = 'https://play.google.com/store/apps/details?id=com.tendonlife.invisibleink';
+export const googlePlayLink = (campaign?: string) =>
+  campaign
+    ? `${googlePlayURL}&referrer=${encodeURIComponent(`utm_source=blinddraw.ink&utm_medium=website&utm_campaign=${campaign}`)}`
+    : googlePlayURL;
+
+interface Props { campaign?: string }
+const { campaign } = Astro.props;
+---
+<a href={googlePlayLink(campaign)} class="play-badge" target="_blank" rel="noopener">
+  <span class="play-badge__crop">
+    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="182" height="70" loading="lazy" decoding="async" />
+  </span>
+</a>
+
+<style>
+  .play-badge {
+    display: inline-flex;
+    border-radius: 10px;
+    transition: transform 0.3s var(--ease-out-expo), filter 0.3s;
+  }
+  .play-badge:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+  }
+  .play-badge:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .play-badge__crop {
+    display: block;
+    height: 54px;
+    overflow: hidden;
+    border-radius: 9px;
+  }
+  .play-badge img {
+    display: block;
+    height: 80px;
+    width: auto;
+    max-width: none;
+    margin: -13px -12px 0;
+  }
+</style>

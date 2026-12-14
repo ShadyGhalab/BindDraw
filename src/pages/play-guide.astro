@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL;
 const prompts = ['A cat wearing sunglasses','A tiny robot','A rocket heading to the moon','A pizza with a face','A sleepy dragon','A castle on a cloud','A cup of coffee','A surprised octopus','A dancing cactus','A bicycle with square wheels','A house in a tree','A penguin with an umbrella'];
 const paths = [
   { title: 'Party night, one phone', tag: '2–8 players · offline Guess', image: 'guess-game.png', alt: 'Guess What I Drew app screenshot', steps: ['Open Guess What I Drew in the iPhone or iPad app.', 'Choose a prompt. Draw while your friends look away.', 'Reveal and let the group guess. Pass the phone to the next player.'], link: 'features/#party', label: 'Explore party games' },
-  { title: 'Friends in different places', tag: 'Online · supported modes', image: 'android/online.png', alt: 'Android beta online play preview', steps: ['Choose an online mode such as Draw Together or Blind Relay in the iOS app.', 'Invite a friend with the available online options or choose a quick match where supported.', 'Build a shared picture, or reveal the creature you made together.'], link: 'features/#party', label: 'Explore online modes' },
+  { title: 'Friends in different places', tag: 'Online · supported modes', image: 'android/online.png', alt: 'Android online play preview', steps: ['Choose an online mode such as Draw Together or Blind Relay in the iOS app.', 'Invite a friend with the available online options or choose a quick match where supported.', 'Build a shared picture, or reveal the creature you made together.'], link: 'features/#party', label: 'Explore online modes' },
   { title: 'A quick solo challenge', tag: 'Memory · speed', image: 'copycat.png', alt: 'Copycat Challenge app screenshot', steps: ['Try Copycat: study the reference and sketch it from memory.', 'Or try Speed Draw and race the timer with recognizable shapes.', 'Reveal your result and practice one improvement next time.'], link: 'features/#solo', label: 'Explore solo challenges' },
   { title: 'Your own little art studio', tag: 'Creative · at your pace', image: 'free-draw.png', alt: 'Free Draw app screenshot', steps: ['Choose Free Draw, a color and a brush.', 'Make a simple picture. Try a different drawing style, then reveal it.', 'Save your favorite result or share the surprise with a friend.'], link: 'features/#create', label: 'Explore creative modes' }
 ];
@@ -23,7 +23,7 @@ const paths = [
     <div class="guide-grid">
       {paths.map(path => <article class="guide-card">
         <a class="guide-shot" href={base + 'images/' + path.image} aria-label={'Open ' + path.alt}><Screenshot file={path.image} alt={path.alt} sizes="(max-width: 640px) 85vw, 180px" /></a>
-        <div class="guide-card-copy"><span class="guide-tag">{path.tag}</span>{path.image.startsWith("android/") && <p class="guide-platform-note">Image: Android beta preview</p>}<h3>{path.title}</h3><ol>{path.steps.map(step => <li>{step}</li>)}</ol><a class="guide-link" href={base + path.link}>{path.label} →</a></div>
+        <div class="guide-card-copy"><span class="guide-tag">{path.tag}</span>{path.image.startsWith("android/") && <p class="guide-platform-note">Image: Android version</p>}<h3>{path.title}</h3><ol>{path.steps.map(step => <li>{step}</li>)}</ol><a class="guide-link" href={base + path.link}>{path.label} →</a></div>
       </article>)}
     </div>
   </section>
@@ -57,7 +57,7 @@ const paths = [
     <h2>Choose where to play</h2>
     <div class="platform-grid">
       <article><h3>iPhone &amp; iPad</h3><p>Core game modes are free, with optional lifetime Premium. Secret sketches can also be shared through iMessage.</p><a class="btn btn--primary" href="https://apps.apple.com/app/id6758377109">Get the iOS app</a></article>
-      <article><h3>Android beta</h3><p>The Android test requires Google Play testing access. Game availability and controls can differ from iOS.</p><a class="btn btn--secondary" href={base + 'beta/'}>Join the beta</a></article>
+      <article><h3>Android</h3><p>Free on Google Play for Android phones and tablets. Game availability and controls can differ from iOS.</p><a class="btn btn--secondary" href="https://play.google.com/store/apps/details?id=com.tendonlife.invisibleink">Get it on Google Play</a></article>
       <article><h3>Browser</h3><p>Try the local hidden canvas on this site or open the separate full browser game. Features may differ from the native app.</p><a class="btn btn--secondary" href="https://blind-draw-c6ee2.web.app">Open browser game</a></article>
     </div>
   </section>

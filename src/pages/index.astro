@@ -1,5 +1,6 @@
 ---
 import DiscordBadge from '../components/DiscordBadge.astro';
+import GooglePlayBadge, { googlePlayLink } from '../components/GooglePlayBadge.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Screenshot from '../components/Screenshot.astro';
 import '../styles/mini-demo.css';
@@ -23,7 +24,7 @@ const base = import.meta.env.BASE_URL;
       <div class="hero__content">
         <div class="hero__badge">
           <span class="hero__badge-dot"></span>
-          Available on the App Store
+          On the App Store and Google Play
         </div>
         <h1 class="hero__title" style="transition-delay: 0.1s;">
           Play.<br />
@@ -31,17 +32,17 @@ const base = import.meta.env.BASE_URL;
           Reveal.
         </h1>
         <p class="hero__subtitle" style="transition-delay: 0.2s;">
-          Draw without seeing your lines, then reveal the surprise. Challenge friends to guess your masterpiece, explore seven arcade games, or make a little art every day. Play on iPhone and iPad, or explore the Android beta and browser game.
+          Draw without seeing your lines, then reveal the surprise. Challenge friends to guess your masterpiece, explore seven arcade games, or make a little art every day. Play on iPhone, iPad and Android, or in your browser.
         </p>
         <div class="hero__actions" style="transition-delay: 0.3s;">
           <a href="https://apps.apple.com/app/id6758377109" class="app-store-badge" target="_blank" rel="noopener">
             <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" decoding="async" />
           </a>
+          <GooglePlayBadge campaign="home-hero" />
           <DiscordBadge />
           <a href="#mini-demo" class="btn btn--secondary hero-demo-link">Try blind drawing</a>
           <a href={`${base}play-guide/`} class="btn btn--secondary">How to play</a>
           <a href="https://blind-draw-c6ee2.web.app" class="btn btn--secondary">Play the full browser game</a>
-          <a href={`${base}beta/`} class="btn btn--secondary">Join Android Beta</a>
         </div>
       </div>
       <div class="hero__visual" style="transition-delay: 0.3s;">
@@ -108,9 +109,9 @@ const base = import.meta.env.BASE_URL;
   <section class="section" id="android-preview" aria-labelledby="android-preview-title">
     <div class="container">
       <div class="text-center">
-        <span class="section-label">Android beta</span>
+        <span class="section-label">Android</span>
         <h2 id="android-preview-title">Create and play together on Android</h2>
-        <p>Explore the Android edition through its Play Store preview screens. Testing access is required.</p>
+        <p>Invisible Ink is free on Google Play for Android phones and tablets.</p>
       </div>
       <div class="android-preview-grid">
         {[
@@ -123,7 +124,7 @@ const base = import.meta.env.BASE_URL;
           </figure>
         ))}
       </div>
-      <div class="text-center"><a href={base + "beta/"} class="btn btn--secondary">Join the Android beta</a></div>
+      <div class="text-center"><GooglePlayBadge campaign="home-android" /></div>
     </div>
   </section>
 
@@ -372,9 +373,9 @@ const base = import.meta.env.BASE_URL;
   <div class="download-paths-inner">
     <p class="download-path-kicker">Your next step</p>
     <h2 id="download-paths-title">Choose how to play Invisible Ink</h2>
-    <div class="download-path-grid"><a class="download-path-card" href="https://apps.apple.com/app/id6758377109"><strong>App Store</strong><span>iPhone and iPad</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
+    <div class="download-path-grid"><a class="download-path-card" href="https://apps.apple.com/app/id6758377109"><strong>App Store</strong><span>iPhone, iPad, Mac, Apple Watch and Apple TV</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
 <a class="download-path-card" href="https://blind-draw-c6ee2.web.app"><strong>Browser game</strong><span>Play in your browser</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
-<a class="download-path-card" href={base + "beta/"}><strong>Android beta</strong><span>Testing access and enrollment instructions</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
+<a class="download-path-card" href={googlePlayLink('home-paths')}><strong>Google Play</strong><span>Android phones and tablets</span><span class="download-path-arrow" aria-hidden="true">→</span></a>
 <a class="download-path-card" href="#mini-demo"><strong>Try the demo</strong><span>A quick drawing challenge</span><span class="download-path-arrow" aria-hidden="true">→</span></a></div>
     <p class="download-path-note">Store availability and device compatibility depend on your region and the current listing. Browser previews are separate from the native game.</p>
     <nav class="download-related" aria-label="More games"><h3>More games to explore</h3><a href="https://teddytoymatch.com/" referrerpolicy="no-referrer"><strong>Teddy Dreams</strong><span>Cozy bear-matching puzzles</span></a><a href="https://glowfall.app/" referrerpolicy="no-referrer"><strong>Glowfall</strong><span>Lantern-chaining puzzles</span></a></nav>
@@ -389,6 +390,7 @@ const base = import.meta.env.BASE_URL;
         <a href="https://apps.apple.com/app/id6758377109" class="app-store-badge" target="_blank" rel="noopener">
           <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" loading="lazy" decoding="async" />
         </a>
+        <GooglePlayBadge campaign="home-cta" />
         <DiscordBadge />
       </div>
     </div>
