@@ -2,11 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getImage } from 'astro:assets';
 import appIcon from '../../assets/app-icon.png';
+import { arenaID } from './_holiday';
 const smallIcon = await getImage({src: appIcon, width: 176, format: 'webp'});
 
 export function getStaticPaths() {
   return [
     { params: { event: 'tournament' } },
+    { params: { event: `tournament/${arenaID}` } },
+    { params: { event: 'four-strokes-2027' } },
     { params: { event: 'copycat' } },
     { params: { event: 'turn-based-guess' } },
     { params: { event: 'daily-challenge' } },
@@ -14,14 +17,33 @@ export function getStaticPaths() {
   ];
 }
 
-const eventSlug = Astro.params.event ?? 'tournament';
+// iOS accepts a tournament record name in the path or in the legacy query string.
+// The path also lets link previews show the right event without running JavaScript.
+const eventPath = Astro.params.event ?? 'tournament';
+const [eventSlug, recordID = ''] = eventPath.split('/');
 
-const eventDetails: Record<string, { title: string; eyebrow: string; body: string; accent: string }> = {
+const eventDetails: Record<string, { title: string; eyebrow: string; body: string; accent: string; image?: string; alt?: string }> = {
   tournament: {
-    title: 'Creative Canvas Cup',
-    eyebrow: 'Weekly Tournament',
-    body: 'Open Invisible Ink to join the current weekly drawing tournament, submit your best sketch, and climb the leaderboard.',
+    title: 'Drawing Tournaments',
+    eyebrow: 'Invisible Ink',
+    body: 'Open Invisible Ink to see the rounds, submit a sketch, and check the leaderboard.',
     accent: '#fbbf24',
+  },
+  [`tournament/${arenaID}`]: {
+    title: 'Artistry Arena',
+    eyebrow: 'December 20–27, 2026',
+    body: 'Draw a floating castle, a dragon bakery, and more in four fantasy rounds. Vote for your favorites and climb the leaderboard.',
+    accent: '#fbbf24',
+    image: '/images/events/artistry-arena.jpg',
+    alt: 'A little dragon bakes a gingerbread castle with a puff of flame.',
+  },
+  'four-strokes-2027': {
+    title: '2027 in Four Strokes',
+    eyebrow: 'December 28, 2026 – January 7, 2027',
+    body: 'Write 2027 in Free Draw, one stroke per digit. No peeking! Tap Reveal to see how close you came.',
+    accent: '#2dd4bf',
+    image: '/images/events/four-strokes-2027.jpg',
+    alt: 'Four wobbly digits spell out 2027 under hand-drawn fireworks.',
   },
   copycat: {
     title: 'Copycat Duel',
@@ -47,17 +69,21 @@ const eventDetails: Record<string, { title: string; eyebrow: string; body: strin
   },
 };
 
-const details = eventDetails[eventSlug] ?? eventDetails.tournament;
+const details = eventDetails[eventPath] ?? eventDetails.tournament;
 const appStoreURL = 'https://apps.apple.com/app/id6758377109';
 const appsFlyerOneLinkURL = import.meta.env.PUBLIC_APPSFLYER_ONELINK_URL?.trim() || 'https://blinddraw.onelink.me/hJLi/private-match';
-const fallbackAppURL = `invisibleink://events/${eventSlug}`;
+const fallbackAppURL = `invisibleink://events/${eventPath}`;
 ---
 
-<BaseLayout title={`${details.title} — Invisible Ink`} description={details.body} image="/images/events/creative-canvas-cup-card.jpg" noindex>
+<BaseLayout title={`${details.title} — Invisible Ink`} description={details.body}
+  image={details.image} imageAlt={details.alt}
+  imageWidth={details.image ? 1200 : undefined} imageHeight={details.image ? 675 : undefined} noindex>
   <section class="event-invite" style={`--event-accent: ${details.accent}`}>
     <div class="event-invite__glow" aria-hidden="true"></div>
     <div class="event-invite__card">
-      <img src={smallIcon.src} alt="" class="event-invite__icon" />
+      {details.image
+        ? <img src={details.image} width="1200" height="675" alt={details.alt} class="event-invite__art" />
+        : <img src={smallIcon.src} alt="" class="event-invite__icon" />}
       <p class="event-invite__eyebrow">{details.eyebrow}</p>
       <h1>{details.title}</h1>
       <p class="event-invite__body">{details.body}</p>
@@ -68,12 +94,16 @@ const fallbackAppURL = `invisibleink://events/${eventSlug}`;
     </div>
   </section>
 
-  <script define:vars={{ eventSlug, appStoreURL, appsFlyerOneLinkURL }}>
+  <script define:vars={{ eventSlug, eventPath, recordID, arenaID, appStoreURL, appsFlyerOneLinkURL }}>
     const params = new URLSearchParams(window.location.search);
     const eventID = params.get('event_id') ?? '';
-    const tournamentID = params.get('tournament_id') ?? '';
+    const tournamentID = recordID || params.get('tournament_id') || '';
+    if (eventSlug === 'tournament' && !recordID && tournamentID === arenaID) {
+      window.location.replace(`/events/tournament/${arenaID}/${window.location.search}`);
+      return;
+    }
     const appURL = new URL(`invisibleink://events/${eventSlug}`);
-    const webURL = new URL(`${window.location.origin}/events/${eventSlug}/`);
+    const webURL = new URL(`${window.location.origin}/events/${eventPath}/`);
 
     if (eventID) {
       appURL.searchParams.set('event_id', eventID);
@@ -167,6 +197,14 @@ const fallbackAppURL = `invisibleink://events/${eventSlug}`;
     background: rgba(17, 17, 28, 0.74);
     box-shadow: 0 30px 88px rgba(0, 0, 0, 0.44);
     backdrop-filter: blur(24px);
+  }
+
+  .event-invite__art {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 22px;
+    border-radius: 16px;
   }
 
   .event-invite__icon {

@@ -1,0 +1,1 @@
+export const arenaID = 'tournament_392cb274d1a905160509e3071dbcc2044eb35911762d839c2c6489735106d7be';
