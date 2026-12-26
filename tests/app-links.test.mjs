@@ -11,9 +11,12 @@ const html = read('../public/match/index.html');
 const legacy = read('../src/pages/match/[mode].astro');
 const modes = ['guess', 'guesslive', 'copycat', 'copycatlive', 'speeddraw', 'speeddrawlive', 'blindrelay', 'collab'];
 
-function render(search, userAgent = 'Mozilla/5.0 (Linux; Android 15; Pixel 9)') {
-  const nodes = Object.fromEntries(['title', 'message', 'code', 'actions', 'app', 'browser'].map((id) => [id, { hidden: true }]));
-  vm.runInNewContext(landing, { window: { location: { search } }, navigator: { userAgent }, document: { getElementById: (id) => nodes[id] }, URLSearchParams });
+function render(search, userAgent = 'Mozilla/5.0 (Linux; Android 15; Pixel 9)', maxTouchPoints = 5) {
+  const ids = ['title', 'message', 'code', 'actions', 'app', 'browser', 'app-store', 'play-store'];
+  // As in the page: the actions wait hidden, its links don't.
+  const nodes = Object.fromEntries(ids.map((id) => [id, { hidden: id === 'actions' }]));
+  nodes.actions.prepend = (node) => { nodes.actions.first = node; };
+  vm.runInNewContext(landing, { window: { location: { search } }, navigator: { userAgent, maxTouchPoints }, document: { getElementById: (id) => nodes[id] }, URLSearchParams });
   return nodes;
 }
 
@@ -47,24 +50,54 @@ test('all eight modes provide native and browser links with the original code', 
   assert.ok(html.includes('src="/match/invite.js"'));
   // Android is on Google Play (production since 2026-12-12), so invitations offer the public listing.
   assert.ok(html.includes('href="https://play.google.com/store/apps/details?id=com.tendonlife.invisibleink"'));
+  assert.ok(html.includes('href="https://apps.apple.com/app/id6758377109"'));
   assert.ok(!html.includes('href="/beta/"'));
 });
 
-test('an iPhone gets the browser game, not the iPhone app that cannot join these codes', () => {
-  const nodes = render('?mode=guess&code=7Y4JDP', 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X)');
-  assert.equal(nodes.app.hidden, true);
-  assert.equal(nodes.browser.href, 'https://play.blinddraw.ink/match/guess?code=7Y4JDP');
+const iPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X)';
+const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Safari/605.1.15';
+
+test('an iPhone or iPad gets the app first, then the browser game and the App Store', () => {
+  // An iPad's Safari says it is a Mac; only the touch screen tells them apart.
+  for (const nodes of [render('?mode=guesslive&code=3NCN76', iPhone), render('?mode=guesslive&code=3NCN76', mac, 5)]) {
+    assert.equal(nodes.app.hidden, false);
+    assert.equal(nodes.app.href, 'invisibleink://match/guesslive?code=3NCN76');
+    assert.equal(nodes.actions.first, nodes.app);
+    assert.equal(nodes.app.className, 'primary');
+    assert.equal(nodes.browser.className, '');
+    assert.equal(nodes.browser.href, 'https://play.blinddraw.ink/match/guesslive?code=3NCN76');
+    assert.equal(nodes['app-store'].hidden, false);
+    assert.equal(nodes['play-store'].hidden, true);
+  }
 });
 
-test('iPhone app links open only 4-digit party codes, so 6-character web invites stay on the web', () => {
+test('Android keeps the browser game first, and a computer gets no app link', () => {
+  const android = render('?mode=guess&code=7Y4JDP');
+  assert.equal(android.app.hidden, false);
+  assert.equal(android.actions.first, undefined);
+  assert.equal(android['app-store'].hidden, true);
+  assert.equal(android['play-store'].hidden, false);
+  const computer = render('?mode=guess&code=7Y4JDP', mac, 0);
+  assert.equal(computer.app.hidden, true);
+  assert.equal(computer['app-store'].hidden, false);
+  assert.equal(computer['play-store'].hidden, false);
+});
+
+test('the iPhone app\'s "blindRelay" spelling opens Blind Relay', () => {
+  const nodes = render('?mode=blindRelay&code=3NCN76', iPhone);
+  assert.equal(nodes.title.textContent, 'You were invited to Blind Relay');
+  assert.equal(nodes.app.href, 'invisibleink://match/blindrelay?code=3NCN76');
+  assert.equal(nodes.browser.href, 'https://play.blinddraw.ink/match/blindrelay?code=3NCN76');
+});
+
+test('iPhone app links open 4-digit party codes and 6-character online codes', () => {
   assert.equal(appleAssociations[0], appleAssociations[1]);
   const { components } = JSON.parse(appleAssociations[0]).applinks.details[0];
   const match = components.filter((c) => c['/'] === '/match/*');
-  assert.equal(match.length, 1);
-  assert.deepEqual(match[0]['?'], { code: '????' });
+  assert.deepEqual(match.map((c) => c['?']), [{ code: '????' }, { code: '??????' }]);
 });
 
-test('legacy links keep four-digit iOS invitations and redirect six-character Firebase invitations', () => {
+test('legacy links keep four-digit iOS invitations and redirect six-character online invitations', () => {
   const code = legacy.match(/<script define:vars=\{\{[^\n]+\}\}>\s*([\s\S]*?)<\/script>/)?.[1];
   assert.ok(code);
   for (const raw of ['7Y4JDP', '4821']) {

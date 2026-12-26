@@ -47,7 +47,7 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 This repository is the public website for `https://blinddraw.ink`. GitHub Pages publishes Astro's `dist/` only when you manually run the publishing workflow on `main`.
 
 - `public/.well-known/assetlinks.json` must contain the Play app-signing SHA-256 fingerprints for `com.tendonlife.invisibleink`. Keep it synchronized with the Invisible-Ink app repository; do not publish upload or shared debug certificates.
-- `public/match/index.html` and `public/match/invite.js` serve six-character Android/web invitations. Existing `/match/<mode>?code=...` links route six-character codes to that landing page, preserving the existing four-digit iOS Game Center flow.
+- `public/match/index.html` and `public/match/invite.js` serve six-character online invitations from iPhone, Android and the web. On phones with the app these links open it (both `apple-app-site-association` copies allow six-character codes; iPhones re-read that file about once a week or when the app updates), so the page is the fallback and offers "Open the app" itself. Existing `/match/<mode>?code=...` links route six-character codes to that landing page, preserving the existing four-digit iOS Game Center flow.
 - The browser fallback uses the default Firebase Hosting web game, `https://blind-draw-c6ee2.web.app`. That app must be deployed separately from the marketing site.
 - The deployment checks both association files and the invitation landing files in the build output. Check the public URL after deployment: `curl -i https://blinddraw.ink/.well-known/assetlinks.json`.
 

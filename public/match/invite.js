@@ -12,7 +12,8 @@
     collab: "Draw Together",
   });
   const params = new URLSearchParams(window.location.search);
-  const mode = params.get("mode");
+  // The iPhone app shares Blind Relay as "blindRelay", so any case counts.
+  const mode = (params.get("mode") || "").toLowerCase();
   const code = (params.get("code") || "").toUpperCase();
   const title = document.getElementById("title");
   const message = document.getElementById("message");
@@ -25,10 +26,23 @@
   message.textContent = "Open the app or join the game in your browser.";
   document.getElementById("code").textContent = code;
   const matchPath = "match/" + mode + "?code=" + code;
-  // Only the Android app joins these codes; the iPhone app plays on Game Center.
+  // The iPhone, iPad and Android apps all join these codes. An iPad asks for desktop pages, so it says it is a Mac.
+  const agent = navigator.userAgent;
+  const android = /Android/i.test(agent);
+  const apple = !android && (/iPhone|iPad|iPod/i.test(agent) || (/Macintosh/i.test(agent) && navigator.maxTouchPoints > 1));
+  const actions = document.getElementById("actions");
   const app = document.getElementById("app");
-  if (/Android/i.test(navigator.userAgent)) app.href = "invisibleink://" + matchPath;
+  const browser = document.getElementById("browser");
+  if (android || apple) app.href = "invisibleink://" + matchPath;
   else app.hidden = true;
-  document.getElementById("browser").href = "https://play.blinddraw.ink/" + matchPath;
-  document.getElementById("actions").hidden = false;
+  browser.href = "https://play.blinddraw.ink/" + matchPath;
+  actions.hidden = false;
+  document.getElementById("play-store").hidden = apple;
+  document.getElementById("app-store").hidden = android;
+  if (apple) {
+    // An invite sent in a chat app can land here with the app installed: the app comes first.
+    actions.prepend(app);
+    app.className = "primary";
+    browser.className = "";
+  }
 })();

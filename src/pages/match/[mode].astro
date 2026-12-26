@@ -57,7 +57,7 @@ const fallbackAppURL = `invisibleink://match/${mode}`;
 
   <script define:vars={{ mode, appStoreURL, appsFlyerOneLinkURL }}>
     const rawCode = new URLSearchParams(window.location.search).get('code')?.trim() ?? '';
-    // Six-character Firebase invitations belong to Android/web, not iOS Game Center.
+    // Six-character codes are online games for every platform; this page is for four-digit Game Center codes.
     const onlineCode = rawCode.toUpperCase();
     if (/^[2-9A-HJKMNP-Z]{6}$/.test(onlineCode)) {
       window.location.replace(`/match/?mode=${encodeURIComponent(mode)}&code=${encodeURIComponent(onlineCode)}`);
